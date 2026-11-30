@@ -1045,3 +1045,28 @@ body { font-family: var(--font-ui); font-weight: 400; line-height: 1.62; }
 @media(hover:hover) and (pointer:fine){#stellar-observatory:hover .project-card__cover::after{opacity:0;}}
 @media(max-width:760px){#stellar-observatory{--art-width:70%;--art-size:auto 115%;}}
 @media(prefers-reduced-motion:reduce){#stellar-observatory .project-card__cover::after{transition:none;}}
+
+/* v35: document names first; format marker is secondary. Preserve card geometry. */
+.resource-row__format { flex: 0 0 auto; color: var(--muted-2); font-size: 11px; letter-spacing: .3px; white-space: nowrap; }
+.project-card__resources--paired .resource-row__label { white-space: normal; line-height: 1.3; overflow-wrap: normal; word-break: keep-all; }
+/* Antialiased, prefiltered display copies of the observatory art; no original changes. */
+#stellar-observatory .project-card__cover::before,
+#stellar-observatory .project-card__cover::after { image-rendering: auto; }
+@media(max-width:760px) {
+  .resource-row__format { font-size: 10px; }
+  .project-card__resources--paired .resource-row { gap: 5px; }
+}
+@media(max-width:420px) {
+  .project-card__resources--paired .resource-row__arrow { display:none; }
+}
+
+/* v37: three equally sized explicit resources for the combat prototype only. */
+.project-card__resources--triple { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.project-card__resources--triple .resource-row { padding-inline: 10px; gap: 5px; }
+.project-card__resources--triple .resource-row + .resource-row { border-left: 1px solid rgba(175,179,206,.16); border-top: 1px solid rgba(175,179,206,.16); }
+.project-card__resources--triple .resource-row__label { white-space: nowrap; font-size: clamp(11px, .85vw, 13px); }
+@media(max-width: 480px) {
+  .project-card__resources--triple .resource-row { padding-inline: 6px; gap: 4px; }
+  .project-card__resources--triple .resource-row__format { display: none; }
+  .project-card__resources--triple .resource-row svg { width: 13px; height: 13px; }
+}

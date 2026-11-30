@@ -6,7 +6,7 @@
   - hoverImage: 선택 사항. 마우스를 올렸을 때만 전환할 이미지의 상대 경로.
   - category: work / personal / sketch / lab. 낙서장에서 발전한 작업은 personal로 이동할 수 있습니다.
   - stage: 개인 프로젝트/낙서장 0=기획, 1=프로토타이핑, 2=테스트 빌드, 3=출시. 실무 0=빌드 테스트, 1=소프트 런칭, 2=라이브 서비스.
-  - 연구소 stage: 0=가설 수립, 1=프로토타이핑, 2=플레이 검증(추가 유저 검증).
+  - 연구소 stage: 0=기획, 1=프로토타이핑, 2=플레이 검증(추가 유저 검증).
   - play: 독립 웹 게임 경로. 지정 시 플레이 버튼만 표시.
   - stageProgress: 현재 단계 내 진행 비율(0~1). 생략하면 현재 단계가 전부 채워집니다.
   - stage가 아직 검증되지 않았다면 null로 두면 "진행 단계 확인 중"으로 표시됩니다.
@@ -32,7 +32,7 @@ window.PORTFOLIO_DATA = {
       description: '상품을 판매하고 수익으로 휴게소를 확장하는 타이쿤.',
       role: '라이브 서비스 개선 기획 · 데이터 수정 · QA',
       image: 'assets/jjaekjjaek-gameplay.png',
-      pdfs: [{label: '라이브 서비스', href: 'docs/라이브 서비스_짹짹 휴게소.pdf'}]
+      pdfs: [{label: '라이브 서비스', cardLabel: '라이브 서비스 기획', href: 'docs/라이브 서비스_짹짹 휴게소.pdf'}]
     },
     {
       id: 'arcana', category: 'work', order: 2,
@@ -42,8 +42,8 @@ window.PORTFOLIO_DATA = {
       role: '룰렛·몬스터 전투 기획 · 캐릭터 편성·관리 시스템',
       image: 'assets/arcana-gameplay.png',
       pdfs: [
-        {label: '전투 기획', href: 'docs/전투 기획_아르카나.pdf'},
-        {label: '시스템 기획', href: 'docs/시스템 기획_아르카나.pdf'}
+        {label: '전투 기획', cardLabel: '전투 기획', href: 'docs/전투 기획_아르카나.pdf'},
+        {label: '시스템 기획', cardLabel: '시스템 기획', href: 'docs/시스템 기획_아르카나.pdf'}
       ]
     },
     {
@@ -53,7 +53,7 @@ window.PORTFOLIO_DATA = {
       image: null,
       stage: 1, stageProgress: 2/3, // 프로토타이핑 진행 중 (표시용)
       pdfs: [
-        {label: '전투 전략·경제·밸런스 기획', href: 'docs/전투 프로토타입_전략 전투.pdf'}
+        {label: '전투 전략·경제·밸런스 기획', cardLabel: '전투 기획', href: 'docs/전투 프로토타입_전략 전투.pdf'}
       ],
       video: {label: '플레이 영상', href: null}
     },
@@ -64,7 +64,7 @@ window.PORTFOLIO_DATA = {
       image: null,
       stage: 1, stageProgress: 2/3, // 프로토타이핑 진행 중 (표시용)
       pdfs: [
-        {label: '세대 계승·아웃게임 성장 기획', href: 'docs/시스템 프로토타입_성장 요소.pdf'}
+        {label: '세대 계승·아웃게임 성장 기획', cardLabel: '성장 시스템 기획', href: 'docs/시스템 프로토타입_성장 요소.pdf'}
       ],
       video: {label: '플레이 영상', href: null}
     },
@@ -74,8 +74,10 @@ window.PORTFOLIO_DATA = {
       description: '낮의 일상과 밤의 관측이 교차하는 서사형 게임.',
       image: 'assets/observatory-card.webp', // 사용자 제공 원본 이미지 사용
       hoverImage: 'assets/observatory-card-hover.webp',
+      displayImage: 'assets/observatory-card-display.webp',
+      displayHoverImage: 'assets/observatory-card-hover-display.webp',
       stage: 0, // 기획
-      pdfs: [{label: '시스템·콘텐츠 기획', href: null}],
+      pdfs: [{label: '시스템·콘텐츠 기획', cardLabel: '콘셉트 기획', href: null}],
       video: {label: '플레이 영상', href: null}
     },
     {
@@ -84,7 +86,8 @@ window.PORTFOLIO_DATA = {
       title: '귀무자 전투 프로토타입', genre: '2D 액션 전투 · Unreal Engine',
       description: '같은 공격에 여러 대응을 준비했을 때, 각 행동을 선택할 이유가 생기는지 시험했습니다.',
       image: 'assets/combat-prototype-cover.webp',
-      pdfs: [{label: '전투 설계·구현·검증 사례', href: 'docs/전투 프로토타입_액션 전투.pdf'}],
+      pdfs: [{label: '전투 기획·구현·검증 사례', cardLabel: '전투 기획', href: 'docs/전투 프로토타입_액션 전투.pdf'}],
+      analysis: {label: '전투 분석', href: 'https://sky-pigeon-eff.notion.site/Way-of-the-Sword-93802da174768369b7ad81e1765d75d1?source=copy_link'},
       video: {label: '대표 영상', href: 'media/combat-prototype.mp4'}
     },
     {
@@ -93,11 +96,11 @@ window.PORTFOLIO_DATA = {
       title: '성장·영토 확장 프로토타입', genre: '방치형·전략 시스템 · Unreal Engine',
       description: '사냥의 성과를 점령·배치·에너지 공급과 연결해 다음 성장 목표를 만드는 구조를 시험했습니다.',
       image: 'assets/system-prototype-cover.webp',
-      pdfs: [{label: '성장·시스템 설계·검증 사례', href: 'docs/시스템 프로토타입_디펜스 방치형.pdf'}],
+      pdfs: [{label: '성장·시스템 기획·검증 사례', cardLabel: '시스템 기획', href: 'docs/시스템 프로토타입_디펜스 방치형.pdf'}],
       video: {label: '대표 영상', href: 'media/system-prototype.mp4'}
     }    ,{
       id: 'colosseum', category: 'lab', order: 3,
-      title: '콜로세움 정복기', genre: '성장 시스템 연구 · 웹 프로토타입',
+      title: '콜로세움 정복기', genre: '성장 시스템 기획 · 웹 프로토타입',
       description: '자동 사냥과 도전, 은퇴·계승을 통해 새로운 육성 목표를 만드는 구조를 시험했습니다.',
       image: 'assets/colosseum-gameplay.webp',
       stage: 1,

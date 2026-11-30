@@ -63,4 +63,7 @@
       ? `<a class="detail__pdf" href="${esc(href)}" target="_blank" rel="noopener noreferrer"><span>${label} · PDF 보기</span><small>새 탭에서 열기 ↗</small></a>`
       : `<div class="detail__pdf detail__pdf--pending"><span>${label} · PDF 보기</span><small>준비 중</small></div>`;
   }).join('');
+  if (project.analysis?.href && /^https:\/\//i.test(project.analysis.href)) {
+    docs.insertAdjacentHTML('afterbegin', `<a class="detail__pdf" href="${esc(project.analysis.href)}" target="_blank" rel="noopener noreferrer"><span>${esc(project.analysis.label)} · Notion</span><small>새 탭에서 열기 ↗</small></a>`);
+  }
 })();

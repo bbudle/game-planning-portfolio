@@ -4,7 +4,7 @@
   if (!data || !Array.isArray(data.projects)) return;
   const $ = (selector) => document.querySelector(selector);
   const personalStages = ['기획', '프로토타이핑', '테스트 빌드', '출시'];
-  const labStages = ['가설 수립', '프로토타이핑', '플레이 검증'];
+  const labStages = ['기획', '프로토타이핑', '플레이 검증'];
   const workStages = ['빌드 테스트', '소프트 런칭', '라이브 서비스'];
   const escapeHtml = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const safeUrl = (url) => {
@@ -18,11 +18,11 @@
     ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>'
     : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke="none"/></svg>';
 
-  function resourceRow(kind, label, url, projectId, compact = false) {
+  function resourceRow(kind, label, url, projectId, cardLabel = null) {
     const href = safeUrl(url);
     const text = kind === 'pdf' ? `PDF 보기 · ${label}` : '영상 보기';
-    const visibleText = kind === 'pdf' && compact ? (projectId === 'arcana' ? `${label} PDF` : 'PDF 보기') : text;
-    const content = `${icon(kind)}<span class="resource-row__label">${escapeHtml(visibleText)}</span>`;
+    const visibleText = kind === 'pdf' ? (cardLabel || label || '기획 문서') : text;
+    const content = `${icon(kind)}<span class="resource-row__label">${escapeHtml(visibleText)}</span>${kind === 'pdf' && href ? '<span class="resource-row__format" aria-hidden="true">PDF</span>' : ''}`;
     // PDF는 PDF 보기 버튼을 눌렀을 때만 원본 파일을 직접 연다.
     if (kind === 'pdf' && href && (/(?:\.pdf)(?:[?#].*)?$/i.test(href) || /^https:\/\//i.test(href))) {
       return `<a class="resource-row" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(text)}" aria-label="${escapeHtml(text)} · 새 탭에서 열기">${content}<span class="resource-row__arrow" aria-hidden="true">↗</span></a>`;
@@ -46,13 +46,17 @@
     const isPersonal = ['personal', 'sketch', 'lab'].includes(project.category);
     const hasImage = !!safeUrl(project.image);
     const pdfs = Array.isArray(project.pdfs) ? project.pdfs : [];
-    const paired = pdfs.length + (isPersonal && project.video ? 1 : 0) > 1;
-    const rows = pdfs.map((pdf) => resourceRow('pdf', pdf.label, pdf.href, project.id, paired)).join('');
+    const analysisHref = safeUrl(project.analysis?.href);
+    const analysis = analysisHref && /^https:\/\//i.test(analysisHref) ? `<a class="resource-row" href="${escapeHtml(analysisHref)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(project.analysis.label)} · 노션에서 열기 (새 탭)">${icon('pdf')}<span class="resource-row__label">${escapeHtml(project.analysis.label)}</span><span class="resource-row__arrow" aria-hidden="true">↗</span></a>` : '';
+    const resourceCount = pdfs.length + (isPersonal && project.video ? 1 : 0) + (analysis ? 1 : 0);
+    const paired = resourceCount > 1;
+    const rows = pdfs.map((pdf) => resourceRow('pdf', pdf.label, pdf.href, project.id, pdf.cardLabel)).join('');
     const video = isPersonal && project.video ? resourceRow('video', project.video.label, project.video.href, project.id) : '';
     const playHref = safeUrl(project.play);
     const play = playHref && /^games\/[a-z0-9-]+\/index\.html$/.test(playHref) ? `<a class="resource-row" href="${escapeHtml(playHref)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(project.title)} 직접 플레이 · 새 탭에서 열기">${icon('video')}<span class="resource-row__label">게임 플레이</span><span class="resource-row__arrow" aria-hidden="true">↗</span></a>` : '';
-    const hoverImage = hasImage ? safeUrl(project.hoverImage) : null;
-    const art = hasImage ? `style="--cover:url('${escapeHtml(project.image)}');${hoverImage ? `--cover-hover:url('${escapeHtml(hoverImage)}');` : ''}"` : '';
+    const coverImage = safeUrl(project.displayImage) || safeUrl(project.image);
+    const hoverImage = hasImage ? (safeUrl(project.displayHoverImage) || safeUrl(project.hoverImage)) : null;
+    const art = hasImage ? `style="--cover:url('${escapeHtml(coverImage)}');${hoverImage ? `--cover-hover:url('${escapeHtml(hoverImage)}');` : ''}"` : '';
     return `<article class="project-card ${hasImage?'project-card--illustrated':'project-card--empty'} ${hoverImage?'project-card--hover-image':''}" id="${escapeHtml(project.id)}">
       <div class="project-card__cover" ${art}>
         <div class="project-card__info">
@@ -63,7 +67,7 @@
         </div>
         ${(isPersonal || project.category === 'work') && project.showProgress !== false ? progress(project.stage, project.stageProgress, project.category === 'work' ? workStages : project.category === 'lab' ? labStages : personalStages) : ''}
       </div>
-      ${rows || video || play ? `<div class="project-card__resources${paired ? ' project-card__resources--paired' : ''}" aria-label="${escapeHtml(project.title)} 자료">${rows}${video}${play}</div>` : ''}
+      ${rows || video || play ? `<div class="project-card__resources${paired ? ' project-card__resources--paired' : ''}${resourceCount === 3 ? ' project-card__resources--triple' : ''}" aria-label="${escapeHtml(project.title)} 자료">${analysis}${rows}${video}${play}</div>` : ''}
     </article>`;
   }
 

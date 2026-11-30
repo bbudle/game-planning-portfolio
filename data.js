@@ -29,7 +29,7 @@ window.PORTFOLIO_DATA = {
       id: 'jjaekjjaek', category: 'work', order: 1,
       stage: 2, // 라이브 서비스까지 경험
       title: '짹짹 휴게소 : 귀여운 타이쿤', genre: '모바일 캐주얼 타이쿤 · 라이브 서비스',
-      description: '상품을 판매하고 수익으로 휴게소를 확장하는 타이쿤.',
+      description: '상품을 판매하고 수익으로 휴게소를 확장하는 타이쿤',
       role: '라이브 서비스 개선 기획 · 데이터 수정 · QA',
       image: 'assets/jjaekjjaek-gameplay.png',
       pdfs: [{label: '라이브 서비스', cardLabel: '라이브 서비스 기획', href: 'docs/라이브 서비스_짹짹 휴게소.pdf'}]
@@ -38,7 +38,7 @@ window.PORTFOLIO_DATA = {
       id: 'arcana', category: 'work', order: 2,
       stage: 1, // 소프트 런칭까지 경험
       title: '아르카나 프로젝트', genre: '룰렛 기반 전투 · 전략 RPG',
-      description: '회전하는 룰렛에 나이프를 꽂아 몬스터를 공략하는 RPG.',
+      description: '회전하는 룰렛에 나이프를 꽂아 몬스터를 공략하는 RPG',
       role: '룰렛·몬스터 전투 기획 · 캐릭터 편성·관리 시스템',
       image: 'assets/arcana-gameplay.png',
       pdfs: [
@@ -49,7 +49,7 @@ window.PORTFOLIO_DATA = {
     {
       id: 'fantasy-chess', category: 'personal', order: 3,
       title: '판타지 체스', genre: '전략 오토배틀러 · Unreal Engine',
-      description: '메카벨룸의 깊은 전술에 TFT의 운·직관적 성장을 결합한 전략 오토배틀러.',
+      description: '메카벨룸의 깊은 전술에 TFT의 운·직관적 성장을 결합한 전략 오토배틀러',
       image: null,
       stage: 1, stageProgress: 2/3, // 프로토타이핑 진행 중 (표시용)
       pdfs: [
@@ -60,7 +60,7 @@ window.PORTFOLIO_DATA = {
     {
       id: 'smash-legacy', category: 'personal', order: 4,
       title: 'Smash & Legacy', genre: '3D 액션 로그라이트 · Unity',
-      description: '전투와 성장의 반복을 통해 선택을 쌓아가는 게임.',
+      description: '전투와 성장의 반복을 통해 선택을 쌓아가는 게임',
       image: null,
       stage: 1, stageProgress: 2/3, // 프로토타이핑 진행 중 (표시용)
       pdfs: [
@@ -71,7 +71,7 @@ window.PORTFOLIO_DATA = {
     {
       id: 'stellar-observatory', category: 'sketch', order: 1,
       title: 'Stellar Observatory', genre: '천체 관측 · 힐링 / 코즈믹 호러',
-      description: '낮의 일상과 밤의 관측이 교차하는 서사형 게임.',
+      description: '낮의 일상과 밤의 관측이 교차하는 서사형 게임',
       image: 'assets/observatory-card.webp', // 사용자 제공 원본 이미지 사용
       hoverImage: 'assets/observatory-card-hover.webp',
       displayImage: 'assets/observatory-card-display.webp',
@@ -83,7 +83,7 @@ window.PORTFOLIO_DATA = {
     {
       id: 'endfield', category: 'lab', order: 1,
       title: '명일방주: 엔드필드 역기획서', genre: '시스템 역기획 · 경제 시스템',
-      description: '물자 관리 콘텐츠의 기획 의도, 세부 규칙, UI 및 데이터 테이블 역기획.',
+      description: '물자 관리 콘텐츠의 기획 의도, 세부 규칙, UI 및 데이터 테이블 역기획',
       image: 'assets/endfield-cover.png',
       showProgress: false,
       pdfs: [{label: '물자 관리 시스템 역기획', cardLabel: '시스템 역기획', href: 'docs/시스템 역기획_명일방주 엔드필드.pdf'}],
@@ -93,7 +93,7 @@ window.PORTFOLIO_DATA = {
       id: 'combat-prototype', category: 'lab', order: 3,
       stage: 1, // 프로토타이핑 단계까지 완료. 출시 단계로 과장하지 않음
       title: '귀무자 전투 프로토타입', genre: '2D 액션 전투 · Unreal Engine',
-      description: '같은 공격에 여러 대응을 준비했을 때, 각 행동을 선택할 이유가 생기는지 시험했습니다.',
+      description: '같은 공격에도 여러 대응을 선택할 이유가 생기는지 확인하는 전투 실험',
       image: 'assets/combat-prototype-cover.webp',
       pdfs: [{label: '전투 기획·구현·검증 사례', cardLabel: '전투 기획', href: 'docs/전투 프로토타입_액션 전투.pdf'}],
       analysis: {label: '전투 분석', href: 'https://sky-pigeon-eff.notion.site/Way-of-the-Sword-93802da174768369b7ad81e1765d75d1?source=copy_link'},
@@ -103,14 +103,14 @@ window.PORTFOLIO_DATA = {
       id: 'system-prototype', category: 'lab', order: 4,
       stage: 1, // 프로토타이핑 단계까지 완료. 출시 단계로 과장하지 않음
       title: '성장·영토 확장 프로토타입', genre: '방치형·전략 시스템 · Unreal Engine',
-      description: '사냥의 성과를 점령·배치·에너지 공급과 연결해 다음 성장 목표를 만드는 구조를 시험했습니다.',
+      description: '사냥의 성과를 점령·배치·에너지 공급과 연결해 다음 성장 목표를 만드는 구조 실험',
       image: 'assets/system-prototype-cover.webp',
       pdfs: [{label: '성장·시스템 기획·검증 사례', cardLabel: '시스템 기획', href: 'docs/시스템 프로토타입_디펜스 방치형.pdf'}],
       video: {label: '대표 영상', href: 'media/system-prototype.mp4'}
     }    ,{
       id: 'colosseum', category: 'lab', order: 2,
       title: '콜로세움 정복기', genre: '성장 시스템 기획 · 웹 프로토타입',
-      description: '자동 사냥과 도전, 은퇴·계승을 통해 새로운 육성 목표를 만드는 구조를 시험했습니다.',
+      description: '자동 사냥과 도전, 은퇴·계승을 통한 새로운 육성 목표와 반복 성장 구조 실험',
       image: 'assets/colosseum-gameplay.webp',
       stage: 1,
       pdfs: [{label: '환생 및 계승 시스템 기획', cardLabel: '성장 시스템 기획', href: 'docs/시스템 프로토타입_환생 및 계승.pdf'}],

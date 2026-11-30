@@ -8,7 +8,7 @@
     const url = value.trim().replace(/^\.\//, '');
     // Video is served as an ordinary static media file, never via YouTube or an iframe.
     if (type === 'video' && /^media\/[a-zA-Z0-9가-힣_%().\/-]+\.(?:mp4|webm|ogv)$/i.test(url)) return url;
-    if (type === 'pdf' && /^docs\/[a-zA-Z0-9가-힣_%().\/-]+\.pdf$/i.test(url)) return url;
+    if (type === 'pdf' && /^docs\/[a-zA-Z0-9가-힣_%(). \/-]+\.pdf$/i.test(url)) return url;
     return null;
   };
   const videoType = (path) => path.toLowerCase().endsWith('.webm') ? 'video/webm' : path.toLowerCase().endsWith('.ogv') ? 'video/ogg' : 'video/mp4';
@@ -28,10 +28,10 @@
     return;
   }
   document.title = `${project.title} | PORTFOLIO`;
-  $('#detailCategory').textContent = project.category === 'work' ? '실무 프로젝트' : project.category === 'prototype' ? '개인 프로젝트 · 기획 검증 프로토타입' : '개인 프로젝트';
+  $('#detailCategory').textContent = project.category === 'work' ? '실무 프로젝트' : project.category === 'sketch' ? '낙서장' : project.category === 'lab' ? '연구소' : project.category === 'prototype' ? '개인 프로젝트 · 기획 검증 프로토타입' : '개인 프로젝트';
   title.textContent = project.title;
   $('#detailDescription').textContent = [project.genre, project.description].filter(Boolean).join(' · ');
-  const video = project.category === 'personal' ? safeLocal(project.video?.href, 'video') : null;
+  const video = ['personal', 'sketch', 'lab'].includes(project.category) ? safeLocal(project.video?.href, 'video') : null;
   if (project.category === 'work') $('.detail__media').hidden = true;
   if (video) {
     const el = document.createElement('video');

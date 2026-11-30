@@ -887,3 +887,161 @@ body { font-family: var(--font-ui); font-weight: 400; line-height: 1.62; }
 @media (prefers-reduced-motion: reduce) {
   .project-card--hover-image .project-card__cover::before { transition: none; }
 }
+
+/* v28 — preserve original hover artwork; shift only its framing toward the characters. */
+#stellar-observatory.project-card--hover-image .project-card__cover::before {
+  background-color: #0b1020;
+  background-repeat: no-repeat, no-repeat;
+  background-position: center, calc(50% + 120px) 36%;
+  background-image:
+    linear-gradient(90deg, rgba(7,11,24,.96) 0%, rgba(8,12,27,.92) 23%, rgba(10,14,28,.70) 40%, rgba(11,15,31,.34) 58%, rgba(12,17,33,.12) 78%, rgba(12,17,33,.06) 100%),
+    var(--cover-hover);
+}
+
+
+/* v30 — four existing-style sections, with independent scrollable lists.
+   Only arrangement, vertical density and overflow are adjusted. */
+:root { --cards-window: 560px; }
+.columns { row-gap: 66px; }
+.columns > section { min-width: 0; width: 100%; }
+.section-heading { margin-bottom: 12px; }
+/* Keep the original heading underline, but no horizontal inter-section dividers. */
+.personal-column::before { display: none; }
+.section-heading__character--sketch,
+.section-heading__character--lab {
+  height: 114px; width: auto; right: 17px; bottom: 10px; z-index: 3;
+  object-fit: contain; object-position: center bottom;
+  filter: drop-shadow(0 4px 7px rgba(0,0,0,.3));
+}
+.sketch-column .section-heading__eyebrow { color: #a9cce5; }
+.lab-column .section-heading__eyebrow { color: #e1accb; }
+.lab-column .section-heading__rule { background: linear-gradient(90deg,rgba(218,185,222,.55),rgba(192,203,238,.28)); }
+.columns .cards {
+  display: flex; flex-direction: column; gap: 12px;
+  max-height: var(--cards-window); overflow-y: auto; overflow-x: hidden;
+  scrollbar-width: thin; scrollbar-color: rgba(163,179,220,.38) transparent;
+  scrollbar-gutter: stable; padding-right: 5px;
+  scroll-padding-block: 4px; overscroll-behavior-y: auto;
+}
+.columns .project-card { flex: 0 0 auto; }
+.columns .project-card__cover { min-height: 0; padding: 12px 26px 10px; }
+.columns .project-card__info h3 { margin-bottom: 5px; }
+.columns .project-card__genre { margin-bottom: 5px; padding-block: 2px; }
+.columns .project-card__role { margin-top: 4px; }
+.columns .progress { margin-top: 10px; }
+.columns .progress__stages { margin-bottom: 4px; }
+.columns .resource-row { min-height: 35px; }
+.cards__empty { margin: 0; padding: 42px 0; color: var(--muted-2); text-align: center; font-size: 13px; }
+.sidebar .nav-link__text { white-space: nowrap; }
+@media (max-width:1120px) {
+  .columns { row-gap: 62px; }
+  .main__interior { max-width: 830px; }
+}
+@media (max-width:760px) {
+  .columns { row-gap: 52px; }
+  .section-heading { margin-bottom: 12px; }
+  .section-heading__character--sketch,.section-heading__character--lab { height: 88px; right: 9px; }
+  .columns .project-card__cover { padding: 12px 18px 10px; }
+  .columns .resource-row { min-height: 40px; }
+}
+@media (max-width:380px) {
+  .section-heading__character--sketch,.section-heading__character--lab { height: 77px; right: 5px; }
+}
+
+/* v31 — readable cards, paired explicit resource buttons, transparent distinct mascots. */
+.columns .project-card__cover { min-height: 154px; padding: 18px 26px 15px; }
+.columns .project-card__info h3 { font-size: clamp(19px, 1.5vw, 22px); margin-bottom: 7px; }
+.columns .project-card__genre { margin-bottom: 7px; padding-block: 3px; }
+.columns .progress { margin-top: 13px; }
+.columns .progress__stages { margin-bottom: 6px; }
+.columns .resource-row { min-height: 46px; }
+.project-card__resources--paired { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.project-card__resources--paired .resource-row { padding-inline: 15px; gap: 8px; min-width: 0; }
+.project-card__resources--paired .resource-row:nth-child(even) { border-left: 1px solid rgba(175,179,206,.16); }
+.project-card__resources--paired .resource-row__label { white-space: nowrap; font-size: 13px; min-width: 0; }
+@media(max-width:760px) {
+  .columns .project-card__cover { min-height: 150px; padding: 16px 18px 13px; }
+  .columns .resource-row { min-height: 44px; }
+  .project-card__resources--paired .resource-row { padding-inline: 10px; gap: 5px; }
+  .project-card__resources--paired .resource-row__label { font-size: 12px; }
+  .project-card__resources--paired .resource-row__pending { font-size: 10px; padding: 2px 4px; }
+}
+@media(max-width:380px) {
+  .project-card__resources--paired .resource-row__arrow { display: none; }
+  .project-card__resources--paired .resource-row svg { width: 14px; height: 14px; }
+  .project-card__resources--paired .resource-row { padding-inline: 8px; gap: 4px; }
+}
+
+/* v32 — compact title/tag row and work milestone bars; no other design changes. */
+.columns { row-gap: 48px; }
+.columns .project-card__cover { min-height: 132px; padding: 15px 26px 12px; }
+.columns .project-card__info { max-width: 100%; }
+.project-card__heading { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; margin-bottom: 8px; }
+.columns .project-card__heading h3 { margin: 0; }
+.columns .project-card__heading .project-card__genre { margin: 0; flex-shrink: 0; max-width: 100%; padding: 3px 8px; font-size: 11px; }
+.columns .progress { margin-top: 10px; }
+.progress__stages, .progress__track { grid-template-columns: repeat(var(--stage-count,4), minmax(0,1fr)); }
+.section-heading__character--sketch { height: 98px; max-width: 46%; }
+@media(max-width:760px) {
+  .columns { row-gap: 48px; }
+  .columns .project-card__cover { min-height: 135px; padding: 14px 18px 12px; }
+  .project-card__heading { gap: 4px 7px; }
+  .section-heading__character--sketch { height: 83px; }
+}
+@media(max-width:380px) { .section-heading__character--sketch { height: 73px; } }
+
+/* v34 — slightly taller cards; reframe existing screenshots/art, never change original assets.
+   Each artwork is sized to its own aspect ratio and softly blended into the cover. */
+.columns .project-card__cover { min-height: 146px; padding-top: 20px; padding-bottom: 17px; }
+.columns .resource-row { min-height: 51px; }
+.project-card--illustrated .project-card__cover {
+  isolation: isolate;
+  background: linear-gradient(115deg,#0c1222 0%,#10182a 64%,#151c30 100%);
+}
+.project-card--illustrated .project-card__cover::after,
+#stellar-observatory.project-card--hover-image .project-card__cover::before {
+  content: ""; position: absolute; inset: 0 0 0 auto; width: var(--art-width,74%);
+  pointer-events: none;
+  background-image: linear-gradient(90deg,rgba(9,13,26,.38),rgba(9,13,26,.12) 65%,rgba(9,13,26,.08)),var(--cover);
+  background-repeat: no-repeat; background-size: cover, var(--art-size,cover);
+  background-position: center,var(--art-position,center);
+  background-color: transparent;
+  -webkit-mask-image: linear-gradient(90deg,transparent 0%,rgba(0,0,0,.45) 12%,#000 35%);
+  mask-image: linear-gradient(90deg,transparent 0%,rgba(0,0,0,.45) 12%,#000 35%);
+}
+.project-card--illustrated .project-card__cover::after { z-index:0; }
+.project-card--illustrated .project-card__cover > * {position:relative;z-index:2;}
+/* Portrait mobile screenshots: retain useful vertical game content rather than stretching across the whole card. */
+#jjaekjjaek { --art-width:47%; --art-position: center 46%; }
+#arcana { --art-width:38%; --art-position: center 45%; }
+/* Landscape game captures: retain the combatants, map and game field. */
+#combat-prototype { --art-width:72%; --art-position: 65% 49%; }
+#system-prototype { --art-width:76%; --art-position: 45% 47%; }
+#colosseum { --art-width:74%; --art-position: 62% 80%; }
+/* The three observatory companions are on the left of the source art. Frame that part
+   toward the right of the card, keeping faces in view in both normal and hover states. */
+#stellar-observatory { --art-width:67%; --art-size:auto 145%; --art-position:left 33%; }
+#stellar-observatory.project-card--hover-image .project-card__cover::before {
+  z-index:1;
+  background-image:linear-gradient(90deg,rgba(9,13,26,.31),rgba(9,13,26,.07) 65%,rgba(9,13,26,.04)),var(--cover-hover);
+  background-position:center,left 33%;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.6) 10%,#000 26%);
+  mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.6) 10%,#000 26%);
+}
+@media(max-width:760px){
+  .columns .project-card__cover{min-height:149px;padding:19px 18px 17px;}
+  .columns .resource-row{min-height:49px;}
+  #jjaekjjaek{--art-width:49%;} #arcana{--art-width:43%;}
+  #stellar-observatory{--art-width:74%;--art-size:auto 115%;}
+}
+/* Observatory: move the scene toward the right and retain the original companion expressions. */
+#stellar-observatory { --art-width:55%; --art-position:left 45%; }
+#stellar-observatory.project-card--hover-image .project-card__cover::before { background-position:center,left 45%; }
+#stellar-observatory .project-card__cover::after {
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.6) 10%,#000 26%);
+  mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.6) 10%,#000 26%);
+  transition:opacity .45s ease-in-out;
+}
+@media(hover:hover) and (pointer:fine){#stellar-observatory:hover .project-card__cover::after{opacity:0;}}
+@media(max-width:760px){#stellar-observatory{--art-width:70%;--art-size:auto 115%;}}
+@media(prefers-reduced-motion:reduce){#stellar-observatory .project-card__cover::after{transition:none;}}

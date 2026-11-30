@@ -14,7 +14,9 @@
     if (/^(?:\.\/)?(?:assets|docs|media|games)\/[a-zA-Z0-9가-힣_.%() \/-]+$/.test(value) && !value.includes('..')) return value;
     return null;
   };
-  const icon = (kind) => kind === 'pdf'
+  const icon = (kind) => kind === 'sheet'
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 9v12M15 9v12"/></svg>'
+    : kind === 'pdf'
     ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>'
     : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke="none"/></svg>';
 
@@ -48,12 +50,14 @@
     const pdfs = Array.isArray(project.pdfs) ? project.pdfs : [];
     const analysisHref = safeUrl(project.analysis?.href);
     const analysis = analysisHref && /^https:\/\//i.test(analysisHref) ? `<a class="resource-row" href="${escapeHtml(analysisHref)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(project.analysis.label)} · 노션에서 열기 (새 탭)">${icon('pdf')}<span class="resource-row__label">${escapeHtml(project.analysis.label)}</span><span class="resource-row__arrow" aria-hidden="true">↗</span></a>` : '';
-    const resourceCount = pdfs.length + (isPersonal && project.video ? 1 : 0) + (analysis ? 1 : 0);
-    const paired = resourceCount > 1;
     const rows = pdfs.map((pdf) => resourceRow('pdf', pdf.label, pdf.href, project.id, pdf.cardLabel)).join('');
     const video = isPersonal && project.video ? resourceRow('video', project.video.label, project.video.href, project.id) : '';
     const playHref = safeUrl(project.play);
     const play = playHref && /^games\/[a-z0-9-]+\/index\.html$/.test(playHref) ? `<a class="resource-row" href="${escapeHtml(playHref)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(project.title)} 직접 플레이 · 새 탭에서 열기">${icon('video')}<span class="resource-row__label">게임 플레이</span><span class="resource-row__arrow" aria-hidden="true">↗</span></a>` : '';
+    const tableHref = safeUrl(project.table?.href);
+    const table = tableHref && /^https:\/\//i.test(tableHref) ? `<a class="resource-row" href="${escapeHtml(tableHref)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(project.table.label)} · Google 스프레드시트에서 열기 (새 탭)">${icon('sheet')}<span class="resource-row__label">${escapeHtml(project.table.label)}</span><span class="resource-row__format" aria-hidden="true">Sheet</span><span class="resource-row__arrow" aria-hidden="true">↗</span></a>` : '';
+    const resourceCount = pdfs.length + (isPersonal && project.video ? 1 : 0) + (analysis ? 1 : 0) + (play ? 1 : 0) + (table ? 1 : 0);
+    const paired = resourceCount > 1;
     const coverImage = safeUrl(project.displayImage) || safeUrl(project.image);
     const hoverImage = hasImage ? (safeUrl(project.displayHoverImage) || safeUrl(project.hoverImage)) : null;
     const art = hasImage ? `style="--cover:url('${escapeHtml(coverImage)}');${hoverImage ? `--cover-hover:url('${escapeHtml(hoverImage)}');` : ''}"` : '';
@@ -67,7 +71,7 @@
         </div>
         ${(isPersonal || project.category === 'work') && project.showProgress !== false ? progress(project.stage, project.stageProgress, project.category === 'work' ? workStages : project.category === 'lab' ? labStages : personalStages) : ''}
       </div>
-      ${rows || video || play ? `<div class="project-card__resources${paired ? ' project-card__resources--paired' : ''}${resourceCount === 3 ? ' project-card__resources--triple' : ''}" aria-label="${escapeHtml(project.title)} 자료">${analysis}${rows}${video}${play}</div>` : ''}
+      ${rows || video || play || table ? `<div class="project-card__resources${paired ? ' project-card__resources--paired' : ''}${resourceCount === 3 ? ' project-card__resources--triple' : ''}" aria-label="${escapeHtml(project.title)} 자료">${analysis}${rows}${table}${video}${play}</div>` : ''}
     </article>`;
   }
 

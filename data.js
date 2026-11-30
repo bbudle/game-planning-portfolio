@@ -6,8 +6,8 @@
   - hoverImage: 선택 사항. 마우스를 올렸을 때만 전환할 이미지의 상대 경로.
   - category: work / personal / sketch / lab. 낙서장에서 발전한 작업은 personal로 이동할 수 있습니다.
   - stage: 개인 프로젝트/낙서장 0=기획, 1=프로토타이핑, 2=테스트 빌드, 3=출시. 실무 0=빌드 테스트, 1=소프트 런칭, 2=라이브 서비스.
-  - 연구소 stage: 0=기획, 1=프로토타이핑, 2=플레이 검증(추가 유저 검증).
-  - play: 독립 웹 게임 경로. 지정 시 플레이 버튼만 표시.
+  - 분석 및 응용 stage: 0=기획, 1=프로토타이핑, 2=플레이 검증(추가 유저 검증).
+  - play: 독립 웹 게임 경로. 지정 시 플레이 버튼 표시 (PDF와 함께 사용 가능).
   - stageProgress: 현재 단계 내 진행 비율(0~1). 생략하면 현재 단계가 전부 채워집니다.
   - stage가 아직 검증되지 않았다면 null로 두면 "진행 단계 확인 중"으로 표시됩니다.
   - pdfs: 여러 건 가능. URL이 없으면 href: null, PDF는 열리지 않고 '준비 중'으로 표시됩니다.
@@ -70,7 +70,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: 'stellar-observatory', category: 'sketch', order: 1,
-      title: '눈동자 그녀 우주', genre: '천체 관측 · 힐링 / 코즈믹 호러',
+      title: 'Stellar Observatory', genre: '천체 관측 · 힐링 / 코즈믹 호러',
       description: '낮의 일상과 밤의 관측이 교차하는 서사형 게임.',
       image: 'assets/observatory-card.webp', // 사용자 제공 원본 이미지 사용
       hoverImage: 'assets/observatory-card-hover.webp',
@@ -81,7 +81,16 @@ window.PORTFOLIO_DATA = {
       video: {label: '플레이 영상', href: null}
     },
     {
-      id: 'combat-prototype', category: 'lab', order: 1,
+      id: 'endfield', category: 'lab', order: 1,
+      title: '명일방주: 엔드필드 역기획서', genre: '시스템 역기획 · 경제 시스템',
+      description: '물자 관리 콘텐츠의 기획 의도, 세부 규칙, UI 및 데이터 테이블 역기획.',
+      image: 'assets/endfield-cover.png',
+      showProgress: false,
+      pdfs: [{label: '물자 관리 시스템 역기획', cardLabel: '시스템 역기획', href: 'docs/시스템 역기획_명일방주 엔드필드.pdf'}],
+      table: {label: '데이터 테이블', href: 'https://docs.google.com/spreadsheets/d/10mVkDkY-xmfEynpcqGYGuCQFxY5cE5H-fmg47E5EzuQ/edit'}
+    },
+    {
+      id: 'combat-prototype', category: 'lab', order: 3,
       stage: 1, // 프로토타이핑 단계까지 완료. 출시 단계로 과장하지 않음
       title: '귀무자 전투 프로토타입', genre: '2D 액션 전투 · Unreal Engine',
       description: '같은 공격에 여러 대응을 준비했을 때, 각 행동을 선택할 이유가 생기는지 시험했습니다.',
@@ -91,7 +100,7 @@ window.PORTFOLIO_DATA = {
       video: {label: '대표 영상', href: 'media/combat-prototype.mp4'}
     },
     {
-      id: 'system-prototype', category: 'lab', order: 2,
+      id: 'system-prototype', category: 'lab', order: 4,
       stage: 1, // 프로토타이핑 단계까지 완료. 출시 단계로 과장하지 않음
       title: '성장·영토 확장 프로토타입', genre: '방치형·전략 시스템 · Unreal Engine',
       description: '사냥의 성과를 점령·배치·에너지 공급과 연결해 다음 성장 목표를 만드는 구조를 시험했습니다.',
@@ -99,12 +108,13 @@ window.PORTFOLIO_DATA = {
       pdfs: [{label: '성장·시스템 기획·검증 사례', cardLabel: '시스템 기획', href: 'docs/시스템 프로토타입_디펜스 방치형.pdf'}],
       video: {label: '대표 영상', href: 'media/system-prototype.mp4'}
     }    ,{
-      id: 'colosseum', category: 'lab', order: 3,
+      id: 'colosseum', category: 'lab', order: 2,
       title: '콜로세움 정복기', genre: '성장 시스템 기획 · 웹 프로토타입',
       description: '자동 사냥과 도전, 은퇴·계승을 통해 새로운 육성 목표를 만드는 구조를 시험했습니다.',
       image: 'assets/colosseum-gameplay.webp',
       stage: 1,
-      pdfs: [], play: 'games/colosseum/index.html'
+      pdfs: [{label: '환생 및 계승 시스템 기획', cardLabel: '성장 시스템 기획', href: 'docs/시스템 프로토타입_환생 및 계승.pdf'}],
+      play: 'games/colosseum/index.html'
     }
   ]
 };

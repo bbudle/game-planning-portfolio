@@ -1077,3 +1077,10 @@ body { font-family: var(--font-ui); font-weight: 400; line-height: 1.62; }
   background-image: linear-gradient(90deg,rgba(9,13,26,.80),rgba(9,13,26,.42) 55%,rgba(9,13,26,.08) 100%),var(--cover);
 }
 @media(max-width:760px){ #endfield { --art-width: 80%; } }
+
+/* v42: Azur Promilia card only; keep the supplied character artwork readable. */
+#azur-promilia { --art-width: 73%; --art-position: 50% 35%; --art-size: cover; }
+#azur-promilia .project-card__cover::after {
+  background-image: linear-gradient(90deg,rgba(9,13,26,.83),rgba(9,13,26,.44) 50%,rgba(9,13,26,.08) 100%),var(--cover);
+}
+@media(max-width:760px){ #azur-promilia { --art-width: 80%; --art-position: 50% 36%; } }

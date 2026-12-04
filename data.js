@@ -81,6 +81,14 @@ window.PORTFOLIO_DATA = {
       video: {label: '플레이 영상', href: null}
     },
     {
+      id: 'azur-promilia', category: 'lab', order: 0,
+      title: '아주르 프로밀리아 역기획서', genre: '콘텐츠 역기획 · 신규 캐릭터 이벤트',
+      description: '신규 캐릭터 출시 이벤트의 기획 의도와 콘텐츠·보상 구조 역기획',
+      image: 'assets/azur-promilia-cover.webp',
+      showProgress: false,
+      pdfs: [{label: '신규 캐릭터 이벤트 콘텐츠 역기획', cardLabel: '콘텐츠 역기획', href: 'docs/콘텐츠 역기획_아주르 프로밀리아.pdf'}]
+    },
+    {
       id: 'endfield', category: 'lab', order: 1,
       title: '명일방주: 엔드필드 역기획서', genre: '시스템 역기획 · 경제 시스템',
       description: '물자 관리 콘텐츠의 기획 의도, 세부 규칙, UI 및 데이터 테이블 역기획',

@@ -86,7 +86,8 @@ window.PORTFOLIO_DATA = {
       description: '신규 캐릭터 출시 이벤트의 기획 의도와 참여 구조 및 보상 설계 분석',
       image: 'assets/azur-promilia-cover.webp',
       showProgress: false,
-      pdfs: [{label: '신규 캐릭터 출시 이벤트 역기획', cardLabel: '이벤트 역기획', href: 'docs/이벤트 역기획_아주르 프로밀리아.pdf'}]
+      pdfs: [{label: '신규 캐릭터 출시 이벤트 역기획', cardLabel: '이벤트 역기획', href: 'docs/이벤트 역기획_아주르 프로밀리아.pdf'}],
+      table: {label: '데이터 테이블', href: 'docs/데이터 테이블_아주르 프로밀리아.xlsx'}
     },
     {
       id: 'endfield', category: 'lab', order: 1,

@@ -82,11 +82,11 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: 'azur-promilia', category: 'lab', order: 0,
-      title: '아주르 프로밀리아 역기획서', genre: '콘텐츠 역기획 · 신규 캐릭터 이벤트',
-      description: '신규 캐릭터 출시 이벤트의 기획 의도와 콘텐츠·보상 구조 역기획',
+      title: '아주르 프로밀리아 역기획서', genre: '이벤트 역기획 · 신규 캐릭터 출시',
+      description: '신규 캐릭터 출시 이벤트의 기획 의도와 참여 구조 및 보상 설계 분석',
       image: 'assets/azur-promilia-cover.webp',
       showProgress: false,
-      pdfs: [{label: '신규 캐릭터 이벤트 콘텐츠 역기획', cardLabel: '콘텐츠 역기획', href: 'docs/콘텐츠 역기획_아주르 프로밀리아.pdf'}]
+      pdfs: [{label: '신규 캐릭터 출시 이벤트 역기획', cardLabel: '이벤트 역기획', href: 'docs/이벤트 역기획_아주르 프로밀리아.pdf'}]
     },
     {
       id: 'endfield', category: 'lab', order: 1,

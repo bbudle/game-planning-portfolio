@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="styles.css">
   <script defer src="data.js"></script>
   <script defer src="app.js"></script>
+  <script defer src="analytics.js"></script>
 </head>
 <body>
   <div class="layout" id="layout">
@@ -41,12 +42,12 @@
             <p class="career__period" id="careerPeriod">2025.08 – 2025.12</p>
           </div>
           <nav class="sidebar__links" aria-label="주요 자료">
-            <a id="recordLink" class="nav-link" aria-label="게임 기록지 보기 (새 탭)" title="게임 기록지 — 새 탭에서 열기" href="https://bbudle.github.io/game_collection.html" target="_blank" rel="noopener noreferrer">
+            <a id="recordLink" data-portfolio-resource="game_record" class="nav-link" aria-label="게임 기록지 보기 (새 탭)" title="게임 기록지 — 새 탭에서 열기" href="https://bbudle.github.io/game_collection.html" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18V5a2 2 0 0 1 2-2h4a3 3 0 0 1 3 3 3 3 0 0 1 3-3h4a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2h-4a3 3 0 0 0-3 3 3 3 0 0 0-3-3H5a2 2 0 0 0-2 2Z"/></svg>
               <span class="nav-link__text">게임 기록지 보기</span>
               <span class="nav-link__arrow" aria-hidden="true">↗</span>
             </a>
-            <a id="careerLink" class="nav-link" href="docs/경력기술서.pdf" target="_blank" rel="noopener noreferrer" aria-label="경력기술서 PDF 보기 (새 탭)" title="경력기술서 PDF — 새 탭에서 열기">
+            <a id="careerLink" data-portfolio-resource="career_pdf" class="nav-link" href="docs/경력기술서.pdf" target="_blank" rel="noopener noreferrer" aria-label="경력기술서 PDF 보기 (새 탭)" title="경력기술서 PDF — 새 탭에서 열기">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>
               <span class="nav-link__text">경력기술서 PDF</span>
               <span class="nav-link__arrow" aria-hidden="true">↗</span>
@@ -56,7 +57,7 @@
         <!-- Not part of the portfolio projects: an independent reading/research page. -->
         <nav class="sidebar__bottom" aria-label="별도 연구 페이지">
           <span class="sidebar__bottom-eyebrow">RESEARCH · 별도 페이지</span>
-          <a id="researchReviewLink" class="nav-link nav-link--research" href="https://bbudle.github.io/playbook-atlas/" target="_blank" rel="noopener noreferrer" aria-label="게임 기획 연구 리뷰 페이지 열기 (새 탭)" title="게임 기획 리뷰 — 새 탭에서 열기">
+          <a id="researchReviewLink" data-portfolio-resource="research_review" class="nav-link nav-link--research" href="https://bbudle.github.io/playbook-atlas/" target="_blank" rel="noopener noreferrer" aria-label="게임 기획 연구 리뷰 페이지 열기 (새 탭)" title="게임 기획 리뷰 — 새 탭에서 열기">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/><path d="M8 9h6M8 13h4M14 3h7v7M21 3l-9 9"/></svg>
             <span class="nav-link__text">게임 기획 연구 리뷰</span>
             <span class="nav-link__arrow" aria-hidden="true">↗</span>
@@ -72,7 +73,7 @@
           <p class="intro-mobile__eyebrow">PORTFOLIO / GAME DESIGN</p>
           <strong id="mobileName">김재웅</strong>
           <span id="mobileIntro">선택이 전략이 되도록.</span>
-          <div class="intro-mobile__links"><a href="https://bbudle.github.io/game_collection.html" target="_blank" rel="noopener noreferrer">게임 기록지 ↗</a><a id="mobileCareer" href="docs/경력기술서.pdf" target="_blank" rel="noopener noreferrer">경력기술서 PDF ↗</a></div>
+          <div class="intro-mobile__links"><a data-portfolio-resource="game_record" href="https://bbudle.github.io/game_collection.html" target="_blank" rel="noopener noreferrer">게임 기록지 ↗</a><a id="mobileCareer" data-portfolio-resource="career_pdf" href="docs/경력기술서.pdf" target="_blank" rel="noopener noreferrer">경력기술서 PDF ↗</a></div>
         </div>
         <div class="columns" id="projectColumns">
           <section class="work-column" aria-labelledby="workHeading">

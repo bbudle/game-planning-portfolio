@@ -47,7 +47,8 @@ window.PORTFOLIO_DATA = {
       ]
     },
     {
-      id: 'fantasy-chess', category: 'personal', order: 3,
+      id: 'fantasy-chess',
+      workflow: {label: 'AI 기획·개발 프로세스', href: 'docs/AI 기획 개발 프로세스_개인 프로젝트.pdf'}, category: 'personal', order: 3,
       title: '판타지 체스', genre: '전략 오토배틀러 · Unreal Engine',
       description: '메카벨룸의 깊은 전술에 TFT의 운·직관적 성장을 결합한 전략 오토배틀러',
       image: null,
@@ -58,7 +59,8 @@ window.PORTFOLIO_DATA = {
       video: {label: '플레이 영상', href: null}
     },
     {
-      id: 'smash-legacy', category: 'personal', order: 4,
+      id: 'smash-legacy',
+      workflow: {label: 'AI 기획·개발 프로세스', href: 'docs/AI 기획 개발 프로세스_개인 프로젝트.pdf'}, category: 'personal', order: 4,
       title: 'Smash & Legacy', genre: '3D 액션 로그라이트 · Unity',
       description: '전투와 성장의 반복을 통해 선택을 쌓아가는 게임',
       image: null,
@@ -81,7 +83,8 @@ window.PORTFOLIO_DATA = {
       video: {label: '플레이 영상', href: null}
     },
     {
-      id: 'azur-promilia', category: 'lab', order: 0,
+      id: 'azur-promilia',
+      workflow: {label: 'AI 분석 프로세스', href: 'docs/AI 분석 프로세스_아주르 프로밀리아.pdf'}, category: 'lab', order: 0,
       title: '아주르 프로밀리아 역기획서', genre: '이벤트 역기획 · 신규 캐릭터 출시',
       description: '신규 캐릭터 출시 이벤트의 기획 의도와 참여 구조 및 보상 설계 분석',
       image: 'assets/azur-promilia-cover.webp',

@@ -1084,3 +1084,16 @@ body { font-family: var(--font-ui); font-weight: 400; line-height: 1.62; }
   background-image: linear-gradient(90deg,rgba(9,13,26,.83),rgba(9,13,26,.44) 50%,rgba(9,13,26,.08) 100%),var(--cover);
 }
 @media(max-width:760px){ #azur-promilia { --art-width: 80%; --art-position: 50% 36%; } }
+
+/* v47: preserve three resource columns, allowing long AI labels to wrap. */
+:is(#azur-promilia,#fantasy-chess,#smash-legacy) .project-card__resources--triple .resource-row__label {
+  white-space: normal; min-width: 0; overflow-wrap: anywhere; word-break: keep-all; line-height: 1.25;
+}
+@media(max-width:480px) {
+  :is(#fantasy-chess,#smash-legacy) .project-card__resources--triple .resource-row--pending {
+    display: grid; grid-template-columns: 13px minmax(0,1fr); align-content: center; gap: 2px 4px;
+  }
+  :is(#fantasy-chess,#smash-legacy) .project-card__resources--triple .resource-row--pending .resource-row__pending {
+    grid-column: 2; justify-self: start; padding: 1px 4px;
+  }
+}

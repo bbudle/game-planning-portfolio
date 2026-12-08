@@ -60,10 +60,10 @@
     const href = safeLocal(pdf.href, 'pdf');
     const label = esc(pdf.label || `기획 포트폴리오 ${i+1}`);
     return href
-      ? `<a class="detail__pdf" data-portfolio-resource="pdf" href="${esc(href)}" target="_blank" rel="noopener noreferrer"><span>${label} · PDF 보기</span><small>새 탭에서 열기 ↗</small></a>`
+      ? `<a class="detail__pdf" href="${esc(href)}" target="_blank" rel="noopener noreferrer"><span>${label} · PDF 보기</span><small>새 탭에서 열기 ↗</small></a>`
       : `<div class="detail__pdf detail__pdf--pending"><span>${label} · PDF 보기</span><small>준비 중</small></div>`;
   }).join('');
   if (project.analysis?.href && /^https:\/\//i.test(project.analysis.href)) {
-    docs.insertAdjacentHTML('afterbegin', `<a class="detail__pdf" data-portfolio-resource="notion" href="${esc(project.analysis.href)}" target="_blank" rel="noopener noreferrer"><span>${esc(project.analysis.label)} · Notion</span><small>새 탭에서 열기 ↗</small></a>`);
+    docs.insertAdjacentHTML('afterbegin', `<a class="detail__pdf" href="${esc(project.analysis.href)}" target="_blank" rel="noopener noreferrer"><span>${esc(project.analysis.label)} · Notion</span><small>새 탭에서 열기 ↗</small></a>`);
   }
 })();

@@ -27,11 +27,11 @@
     const content = `${icon(kind)}<span class="resource-row__label">${escapeHtml(visibleText)}</span>${kind === 'pdf' && href ? '<span class="resource-row__format" aria-hidden="true">PDF</span>' : ''}`;
     // PDF는 PDF 보기 버튼을 눌렀을 때만 원본 파일을 직접 연다.
     if (kind === 'pdf' && href && (/(?:\.pdf)(?:[?#].*)?$/i.test(href) || /^https:\/\//i.test(href))) {
-      return `<a class="resource-row" data-portfolio-resource="pdf" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(text)}" aria-label="${escapeHtml(text)} · 새 탭에서 열기">${content}<span class="resource-row__arrow" aria-hidden="true">↗</span></a>`;
+      return `<a class="resource-row" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(text)}" aria-label="${escapeHtml(text)} · 새 탭에서 열기">${content}<span class="resource-row__arrow" aria-hidden="true">↗</span></a>`;
     }
     // 영상 보기 버튼은 우리 사이트의 재생 페이지로만 이동한다. (YouTube/외부 임베드 없음)
     if (kind === 'video' && href && /^(?:\.\/)?media\/[a-zA-Z0-9가-힣_%().\/-]+\.(?:mp4|webm|ogv)$/i.test(href)) {
-      return `<a class="resource-row" data-portfolio-resource="video" href="project.html?id=${encodeURIComponent(projectId)}" aria-label="${escapeHtml(text)} · 프로젝트 페이지에서 재생">${content}<span class="resource-row__arrow" aria-hidden="true">→</span></a>`;
+      return `<a class="resource-row" href="project.html?id=${encodeURIComponent(projectId)}" aria-label="${escapeHtml(text)} · 프로젝트 페이지에서 재생">${content}<span class="resource-row__arrow" aria-hidden="true">→</span></a>`;
     }
     return `<div class="resource-row resource-row--pending" title="자료 준비 중" aria-label="${escapeHtml(text)} · 준비 중">${content}<span class="resource-row__pending">준비 중</span></div>`;
   }
@@ -49,15 +49,16 @@
     const hasImage = !!safeUrl(project.image);
     const pdfs = Array.isArray(project.pdfs) ? project.pdfs : [];
     const analysisHref = safeUrl(project.analysis?.href);
-    const analysis = analysisHref && /^https:\/\//i.test(analysisHref) ? `<a class="resource-row" data-portfolio-resource="notion" href="${escapeHtml(analysisHref)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(project.analysis.label)} · 노션에서 열기 (새 탭)">${icon('pdf')}<span class="resource-row__label">${escapeHtml(project.analysis.label)}</span><span class="resource-row__arrow" aria-hidden="true">↗</span></a>` : '';
+    const analysis = analysisHref && /^https:\/\//i.test(analysisHref) ? `<a class="resource-row" href="${escapeHtml(analysisHref)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(project.analysis.label)} · 노션에서 열기 (새 탭)">${icon('pdf')}<span class="resource-row__label">${escapeHtml(project.analysis.label)}</span><span class="resource-row__arrow" aria-hidden="true">↗</span></a>` : '';
     const rows = pdfs.map((pdf) => resourceRow('pdf', pdf.label, pdf.href, project.id, pdf.cardLabel)).join('');
     const video = isPersonal && project.video ? resourceRow('video', project.video.label, project.video.href, project.id) : '';
     const playHref = safeUrl(project.play);
-    const play = playHref && /^games\/[a-z0-9-]+\/index\.html$/.test(playHref) ? `<a class="resource-row" data-portfolio-resource="game_play" href="${escapeHtml(playHref)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(project.title)} 직접 플레이 · 새 탭에서 열기">${icon('video')}<span class="resource-row__label">게임 플레이</span><span class="resource-row__arrow" aria-hidden="true">↗</span></a>` : '';
+    const play = playHref && /^games\/[a-z0-9-]+\/index\.html$/.test(playHref) ? `<a class="resource-row" href="${escapeHtml(playHref)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(project.title)} 직접 플레이 · 새 탭에서 열기">${icon('video')}<span class="resource-row__label">게임 플레이</span><span class="resource-row__arrow" aria-hidden="true">↗</span></a>` : '';
     const tableHref = safeUrl(project.table?.href);
     const localWorkbook = tableHref && /^docs\/[a-zA-Z0-9가-힣_.%() -]+\.xlsx$/i.test(tableHref);
-    const table = localWorkbook ? `<a class="resource-row" data-portfolio-resource="data_table" href="${escapeHtml(tableHref)}" download aria-label="${escapeHtml(project.table.label)} · Excel 파일 다운로드">${icon('sheet')}<span class="resource-row__label">${escapeHtml(project.table.label)}</span><span class="resource-row__format" aria-hidden="true">XLSX</span><span class="resource-row__arrow" aria-hidden="true">↓</span></a>` : tableHref && /^https:\/\//i.test(tableHref) ? `<a class="resource-row" data-portfolio-resource="data_table" href="${escapeHtml(tableHref)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(project.table.label)} · Google 스프레드시트에서 열기 (새 탭)">${icon('sheet')}<span class="resource-row__label">${escapeHtml(project.table.label)}</span><span class="resource-row__format" aria-hidden="true">Sheet</span><span class="resource-row__arrow" aria-hidden="true">↗</span></a>` : '';
-    const resourceCount = pdfs.length + (isPersonal && project.video ? 1 : 0) + (analysis ? 1 : 0) + (play ? 1 : 0) + (table ? 1 : 0);
+    const table = localWorkbook ? `<a class="resource-row" href="${escapeHtml(tableHref)}" download aria-label="${escapeHtml(project.table.label)} · Excel 파일 다운로드">${icon('sheet')}<span class="resource-row__label">${escapeHtml(project.table.label)}</span><span class="resource-row__format" aria-hidden="true">XLSX</span><span class="resource-row__arrow" aria-hidden="true">↓</span></a>` : tableHref && /^https:\/\//i.test(tableHref) ? `<a class="resource-row" href="${escapeHtml(tableHref)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(project.table.label)} · Google 스프레드시트에서 열기 (새 탭)">${icon('sheet')}<span class="resource-row__label">${escapeHtml(project.table.label)}</span><span class="resource-row__format" aria-hidden="true">Sheet</span><span class="resource-row__arrow" aria-hidden="true">↗</span></a>` : '';
+    const workflow = project.workflow ? resourceRow('pdf', project.workflow.label, project.workflow.href, project.id) : '';
+    const resourceCount = pdfs.length + (isPersonal && project.video ? 1 : 0) + (analysis ? 1 : 0) + (play ? 1 : 0) + (table ? 1 : 0) + (workflow ? 1 : 0);
     const paired = resourceCount > 1;
     const coverImage = safeUrl(project.displayImage) || safeUrl(project.image);
     const hoverImage = hasImage ? (safeUrl(project.displayHoverImage) || safeUrl(project.hoverImage)) : null;
@@ -72,7 +73,7 @@
         </div>
         ${(isPersonal || project.category === 'work') && project.showProgress !== false ? progress(project.stage, project.stageProgress, project.category === 'work' ? workStages : project.category === 'lab' ? labStages : personalStages) : ''}
       </div>
-      ${rows || video || play || table ? `<div class="project-card__resources${paired ? ' project-card__resources--paired' : ''}${resourceCount === 3 ? ' project-card__resources--triple' : ''}" aria-label="${escapeHtml(project.title)} 자료">${analysis}${rows}${table}${video}${play}</div>` : ''}
+      ${rows || video || play || table || workflow ? `<div class="project-card__resources${paired ? ' project-card__resources--paired' : ''}${resourceCount === 3 ? ' project-card__resources--triple' : ''}" aria-label="${escapeHtml(project.title)} 자료">${analysis}${rows}${table}${video}${play}${workflow}</div>` : ''}
     </article>`;
   }
 

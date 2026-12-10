@@ -99,7 +99,7 @@ window.PORTFOLIO_DATA = {
       table: {label: '데이터 테이블', href: 'docs/데이터 테이블_아주르 프로밀리아.xlsx'}
     },
     {
-      id: 'endfield', category: 'lab', order: 1,
+      id: 'endfield', category: 'lab', order: 2,
       title: '명일방주: 엔드필드 역기획서', genre: '시스템 역기획 · 경제 시스템',
       description: '물자 관리 콘텐츠의 기획 의도, 세부 규칙, UI 및 데이터 테이블 역기획',
       image: 'assets/endfield-cover.png',
@@ -108,7 +108,7 @@ window.PORTFOLIO_DATA = {
       table: {label: '데이터 테이블', href: 'https://docs.google.com/spreadsheets/d/10mVkDkY-xmfEynpcqGYGuCQFxY5cE5H-fmg47E5EzuQ/edit'}
     },
     {
-      id: 'combat-prototype', category: 'lab', order: 3,
+      id: 'combat-prototype', category: 'lab', order: 1,
       stage: 1, // 프로토타이핑 단계까지 완료. 출시 단계로 과장하지 않음
       title: '귀무자 전투 프로토타입', genre: '2D 액션 전투 · Unreal Engine',
       description: '같은 공격에도 여러 대응을 선택할 이유가 생기는지 확인하는 전투 실험',
@@ -126,7 +126,7 @@ window.PORTFOLIO_DATA = {
       pdfs: [{label: '성장·시스템 기획·검증 사례', cardLabel: '시스템 기획', href: 'docs/시스템 프로토타입_디펜스 방치형.pdf'}],
       video: {label: '대표 영상', href: 'media/system-prototype.mp4'}
     }    ,{
-      id: 'colosseum', category: 'lab', order: 2,
+      id: 'colosseum', category: 'lab', order: 3,
       title: '콜로세움 정복기', genre: '성장 시스템 기획 · 웹 프로토타입',
       description: '자동 사냥과 도전, 은퇴·계승을 통한 새로운 육성 목표와 반복 성장 구조 실험',
       image: 'assets/colosseum-gameplay.webp',

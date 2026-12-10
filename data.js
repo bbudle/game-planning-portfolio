@@ -83,6 +83,12 @@ window.PORTFOLIO_DATA = {
       video: {label: '플레이 영상', href: null}
     },
     {
+      id: 'game-reviews', category: 'sketch', order: 2,
+      title: '게임 플레이 분석', genre: '게임 리뷰 · 기획 인사이트',
+      description: '직접 플레이하며 발견한 시스템의 기획 의도와 재미 구조 분석',
+      image: null, showProgress: false, reviewPage: 'reviews.html'
+    },
+    {
       id: 'azur-promilia',
       workflow: {label: 'AI 분석 프로세스', href: 'docs/AI 분석 프로세스_아주르 프로밀리아.pdf'}, category: 'lab', order: 0,
       title: '아주르 프로밀리아 역기획서', genre: '이벤트 역기획 · 신규 캐릭터 출시',

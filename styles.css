@@ -1097,3 +1097,8 @@ body { font-family: var(--font-ui); font-weight: 400; line-height: 1.62; }
     grid-column: 2; justify-self: start; padding: 1px 4px;
   }
 }
+
+/* Review collection: only this card links as a whole. */
+.review-collection-link{display:block;color:inherit;cursor:pointer}
+.review-collection-link:focus-visible{outline-offset:-4px}
+.review-collection-link:hover .resource-row{background:rgba(25,31,57,.86)}

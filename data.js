@@ -84,7 +84,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: 'game-reviews', category: 'sketch', order: 2,
-      title: '게임 플레이 분석', genre: '게임 리뷰 · 기획 인사이트',
+      title: '게임 플레이 리뷰', genre: '게임 리뷰 · 기획 인사이트',
       description: '직접 플레이하며 발견한 시스템의 기획 의도와 재미 구조 분석',
       image: null, showProgress: false, reviewPage: 'reviews.html'
     },

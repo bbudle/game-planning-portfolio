@@ -47,7 +47,7 @@
   function projectCard(project) {
     if (project.reviewPage === 'reviews.html') {
       return `<article class="project-card project-card--empty" id="${escapeHtml(project.id)}">
-        <a class="review-collection-link" data-portfolio-resource="review_list" href="reviews.html" aria-label="게임 플레이 분석 목록 보기">
+        <a class="review-collection-link" data-portfolio-resource="review_list" href="reviews.html" aria-label="게임 플레이 리뷰 목록 보기">
           <div class="project-card__cover">
             <div class="project-card__info">
               <div class="project-card__heading"><h3>${escapeHtml(project.title)}</h3><p class="project-card__genre">${escapeHtml(project.genre)}</p></div>

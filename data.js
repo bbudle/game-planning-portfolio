@@ -71,7 +71,7 @@ window.PORTFOLIO_DATA = {
       video: {label: '플레이 영상', href: null}
     },
     {
-      id: 'stellar-observatory', category: 'sketch', order: 1,
+      id: 'stellar-observatory', category: 'sketch', order: 2,
       title: 'Stellar Observatory', genre: '천체 관측 · 힐링 / 코즈믹 호러',
       description: '낮의 일상과 밤의 관측이 교차하는 서사형 게임',
       image: 'assets/observatory-card.webp', // 사용자 제공 원본 이미지 사용
@@ -83,7 +83,7 @@ window.PORTFOLIO_DATA = {
       video: {label: '플레이 영상', href: null}
     },
     {
-      id: 'game-reviews', category: 'sketch', order: 2,
+      id: 'game-reviews', category: 'sketch', order: 1,
       title: '게임 플레이 리뷰', genre: '게임 리뷰 · 기획 인사이트',
       description: '직접 플레이하며 발견한 시스템의 기획 의도와 재미 구조 분석',
       image: null, showProgress: false, reviewPage: 'reviews.html'

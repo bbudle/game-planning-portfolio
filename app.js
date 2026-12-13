@@ -20,14 +20,15 @@
     ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>'
     : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke="none"/></svg>';
 
-  function resourceRow(kind, label, url, projectId, cardLabel = null) {
+  function resourceRow(kind, label, url, projectId, cardLabel = null, buttonLabel = null) {
     const href = safeUrl(url);
-    const text = kind === 'pdf' ? `PDF 보기 · ${label}` : '영상 보기';
-    const visibleText = kind === 'pdf' ? (cardLabel || label || '기획 문서') : text;
+    const text = kind === 'pdf' ? `PDF 보기 · ${buttonLabel || label}` : '영상 보기';
+    const visibleText = kind === 'pdf' ? (buttonLabel || cardLabel || label || '기획 문서') : text;
     const content = `${icon(kind)}<span class="resource-row__label">${escapeHtml(visibleText)}</span>${kind === 'pdf' && href ? '<span class="resource-row__format" aria-hidden="true">PDF</span>' : ''}`;
     // PDF는 PDF 보기 버튼을 눌렀을 때만 원본 파일을 직접 연다.
     if (kind === 'pdf' && href && (/(?:\.pdf)(?:[?#].*)?$/i.test(href) || /^https:\/\//i.test(href))) {
-      return `<a class="resource-row" data-portfolio-resource="pdf" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(text)}" aria-label="${escapeHtml(text)} · 새 탭에서 열기">${content}<span class="resource-row__arrow" aria-hidden="true">↗</span></a>`;
+      const tracking = buttonLabel && cardLabel ? ` data-resource-label="${escapeHtml(cardLabel)}"` : '';
+      return `<a class="resource-row" data-portfolio-resource="pdf"${tracking} href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(text)}" aria-label="${escapeHtml(text)} · 새 탭에서 열기">${content}<span class="resource-row__arrow" aria-hidden="true">↗</span></a>`;
     }
     // 영상 보기 버튼은 우리 사이트의 재생 페이지로만 이동한다. (YouTube/외부 임베드 없음)
     if (kind === 'video' && href && /^(?:\.\/)?media\/[a-zA-Z0-9가-힣_%().\/-]+\.(?:mp4|webm|ogv)$/i.test(href)) {
@@ -63,7 +64,7 @@
     const pdfs = Array.isArray(project.pdfs) ? project.pdfs : [];
     const analysisHref = safeUrl(project.analysis?.href);
     const analysis = analysisHref && /^https:\/\//i.test(analysisHref) ? `<a class="resource-row" data-portfolio-resource="notion" href="${escapeHtml(analysisHref)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(project.analysis.label)} · 노션에서 열기 (새 탭)">${icon('pdf')}<span class="resource-row__label">${escapeHtml(project.analysis.label)}</span><span class="resource-row__arrow" aria-hidden="true">↗</span></a>` : '';
-    const rows = pdfs.map((pdf) => resourceRow('pdf', pdf.label, pdf.href, project.id, pdf.cardLabel)).join('');
+    const rows = pdfs.map((pdf) => resourceRow('pdf', pdf.label, pdf.href, project.id, pdf.cardLabel, pdf.buttonLabel)).join('');
     const video = isPersonal && project.video ? resourceRow('video', project.video.label, project.video.href, project.id) : '';
     const playHref = safeUrl(project.play);
     const play = playHref && /^games\/[a-z0-9-]+\/index\.html$/.test(playHref) ? `<a class="resource-row" data-portfolio-resource="game_play" href="${escapeHtml(playHref)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(project.title)} 직접 플레이 · 새 탭에서 열기">${icon('video')}<span class="resource-row__label">게임 플레이</span><span class="resource-row__arrow" aria-hidden="true">↗</span></a>` : '';
@@ -82,7 +83,7 @@
           <div class="project-card__heading"><h3>${escapeHtml(project.title)}</h3>
           <p class="project-card__genre">${escapeHtml(project.genre)}</p></div>
           <p class="project-card__description">${escapeHtml(project.description)}</p>
-          ${project.role ? `<p class="project-card__role"><span>담당</span> ${escapeHtml(project.role)}</p>` : ''}
+          ${project.role ? `<p class="project-card__role">${project.category === 'work' ? '' : '<span>담당</span> '}${escapeHtml(project.role).replaceAll('·', '&#8288;·&#8288;')}</p>` : ''}
         </div>
         ${(isPersonal || project.category === 'work') && project.showProgress !== false ? progress(project.stage, project.stageProgress, project.category === 'work' ? workStages : project.category === 'lab' ? labStages : personalStages) : ''}
       </div>

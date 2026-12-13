@@ -11,6 +11,7 @@
   - stageProgress: 현재 단계 내 진행 비율(0~1). 생략하면 현재 단계가 전부 채워집니다.
   - stage가 아직 검증되지 않았다면 null로 두면 "진행 단계 확인 중"으로 표시됩니다.
   - pdfs: 여러 건 가능. URL이 없으면 href: null, PDF는 열리지 않고 '준비 중'으로 표시됩니다.
+  - buttonLabel: 화면용 PDF 버튼 문구. 기존 cardLabel은 GA4 자료 이름과 content_id 유지를 위해 그대로 둡니다.
   - video: 같은 방식으로 URL이 없으면 null.
   - 타인의 참고 PDF 자료는 이 프로젝트에 포함하지 않았습니다.
 */
@@ -29,21 +30,21 @@ window.PORTFOLIO_DATA = {
       id: 'jjaekjjaek', category: 'work', order: 1,
       stage: 2, // 라이브 서비스까지 경험
       title: '짹짹 휴게소 : 귀여운 타이쿤', genre: '모바일 캐주얼 타이쿤 · 라이브 서비스',
-      description: '상품을 판매하고 수익으로 휴게소를 확장하는 타이쿤',
-      role: '라이브 서비스 개선 기획 · 데이터 수정 · QA',
+      description: '상품을 팔아 번 돈으로 휴게소를 키우는 경영 게임입니다.',
+      role: '유저의 반응을 살펴보고 게임 내 미션과 보상을 조정하는 업무를 경험했습니다.',
       image: 'assets/jjaekjjaek-gameplay.png',
-      pdfs: [{label: '라이브 서비스', cardLabel: '라이브 서비스 기획', href: 'docs/라이브 서비스_짹짹 휴게소.pdf'}]
+      pdfs: [{label: '라이브 서비스', cardLabel: '라이브 서비스 기획', buttonLabel: '미션·업그레이드·광고 보상 개선 사례', href: 'docs/라이브 서비스_짹짹 휴게소.pdf'}]
     },
     {
       id: 'arcana', category: 'work', order: 2,
       stage: 1, // 소프트 런칭까지 경험
       title: '아르카나 프로젝트', genre: '룰렛 기반 전투 · 전략 RPG',
-      description: '회전하는 룰렛에 나이프를 꽂아 몬스터를 공략하는 RPG',
-      role: '룰렛·몬스터 전투 기획 · 캐릭터 편성·관리 시스템',
+      description: '회전판에 칼을 던져 몬스터를 물리치는 게임입니다.',
+      role: '전투 규칙과 몬스터의 행동, 캐릭터 선택·배치 화면을 기획하는 업무를 경험했습니다.',
       image: 'assets/arcana-gameplay.png',
       pdfs: [
-        {label: '전투 기획', cardLabel: '전투 기획', href: 'docs/전투 기획_아르카나.pdf'},
-        {label: '시스템 기획', cardLabel: '시스템 기획', href: 'docs/시스템 기획_아르카나.pdf'}
+        {label: '전투 기획', cardLabel: '전투 기획', buttonLabel: '룰렛·몬스터 전투 기획', href: 'docs/전투 기획_아르카나.pdf'},
+        {label: '시스템 기획', cardLabel: '시스템 기획', buttonLabel: '캐릭터 편성·관리 시스템', href: 'docs/시스템 기획_아르카나.pdf'}
       ]
     },
     {

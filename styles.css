@@ -1102,3 +1102,25 @@ body { font-family: var(--font-ui); font-weight: 400; line-height: 1.62; }
 .review-collection-link{display:block;color:inherit;cursor:pointer}
 .review-collection-link:focus-visible{outline-offset:-4px}
 .review-collection-link:hover .resource-row{background:rgba(25,31,57,.86)}
+
+/* Keep the work summaries and longer PDF titles readable on narrow cards. */
+#workCards { max-height: none; }
+#workCards :is(.project-card__description, .project-card__role) {
+  font-size: 13.5px;
+  line-height: 1.6;
+  letter-spacing: -.02em;
+  word-break: keep-all;
+  text-wrap: balance;
+  text-shadow: 0 1px 4px #080f23;
+}
+#workCards .project-card__description { color: #d3daeb; }
+#workCards .project-card__role { color: #f3f5ff; font-weight: 500; }
+#workCards .project-card__cover::after { filter: brightness(.74); }
+#workCards .resource-row__label { word-break: keep-all; text-wrap: balance; }
+@media (max-width: 560px) {
+  #workCards :is(.project-card__description, .project-card__role) { font-size: 13px; }
+  #workCards .project-card__cover::after { filter: brightness(.54); }
+}
+@media (max-width: 359px) {
+  #workCards .resource-row { padding-inline: 9px; min-height: 52px; }
+}

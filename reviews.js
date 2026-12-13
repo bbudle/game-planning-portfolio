@@ -3,6 +3,7 @@
   const DATA = [
     {
       id: 'onimusha',
+      releaseDate: '2026-09-04',
       game: '귀무자 Way of the Sword',
       en: 'ONIMUSHA',
       platform: ['PC', '콘솔'],
@@ -55,6 +56,7 @@
     },
     {
       id: 'cookie',
+      releaseDate: '2026-07-30',
       game: '쿠키런: 크럼블',
       en: 'COOKIE RUN',
       platform: ['모바일'],
@@ -98,6 +100,7 @@
     },
     {
       id: 'openfront',
+      releaseDate: '2025', // Web release year, before the Steam edition.
       game: 'OPENFRONT',
       en: 'OPENFRONT',
       platform: ['웹', 'PC'],
@@ -118,7 +121,7 @@
       good: '<h3>철도 인프라 구축</h3><p>철도 인프라에서는 하나의 화물이 여러 건물을 지나갈수록 더 많은 골드를 얻을 수 있습니다. 그렇다고 건물 사이의 철도를 일일이 그려야 하는 것은 아닙니다. 건물을 설치하면 철도가 자동으로 연결되고, 설치하기 전부터 어떤 경로로 연결될지 UI로 보여줍니다. 덕분에 빠른 게임 흐름 속에서도 조작보다는 어느 위치에 건물을 지어야 효율적일지 고민하는 데 집중할 수 있었습니다.</p><figure class="vertical-loop"><figcaption>철도 인프라의 플레이 흐름</figcaption><div class="loop-stack"><div class="loop-step"><span class="loop-num">01</span>건물 배치</div><span aria-hidden="true" class="loop-arrow">↓</span><div class="loop-step"><span class="loop-num">02</span>철도 자동 연결</div><span aria-hidden="true" class="loop-arrow">↓</span><div class="loop-step"><span class="loop-num">03</span>화물 이동</div><span aria-hidden="true" class="loop-arrow">↓</span><div class="loop-step"><span class="loop-num">04</span>수익 증가</div></div></figure><h3>미사일 방어</h3><p>지대공 미사일 건물은 성장할수록 사거리와 예비 미사일 수가 늘어납니다. 다른 건물을 보호 범위 안에 넣을 수도 있고, 방어 시설끼리 서로를 보호하도록 배치할 수도 있죠. 건설 전부터 사거리를 보여주기 때문에 범위가 겹치는지 일일이 확인할 필요도 없습니다.</p><figure class="vertical-loop"><figcaption>공동 방어의 플레이 흐름</figcaption><div class="loop-stack"><div class="loop-step"><span class="loop-num">01</span>방어 시설 배치</div><span aria-hidden="true" class="loop-arrow">↓</span><div class="loop-step"><span class="loop-num">02</span>보호 범위 중첩</div><span aria-hidden="true" class="loop-arrow">↓</span><div class="loop-step"><span class="loop-num">03</span>미사일 격추</div><span aria-hidden="true" class="loop-arrow">↓</span><div class="loop-step"><span class="loop-num">04</span>공동 방어 성취</div></div></figure><p>두 시스템 모두 조작은 어렵지 않지만 어떤 위치에 건물을 배치하느냐에 따라 결과가 달라집니다. 특히 철도 연결과 방어 범위가 다른 유저의 건물에도 이어질 수 있다는 점에서, 개인의 효율적인 선택이 자연스러운 협동으로 연결된다고 느꼈습니다.</p>',
       bad: '<p>이 두 가지 시스템을 디펜스 게임에 접목하면 어떤 재미를 만들 수 있을지 궁금했습니다. 직접 철도 인프라와 방어 시스템을 구현하고 플레이해 보면서, 레퍼런스 게임이 왜 특정한 규칙을 선택했는지도 생각해 볼 수 있었습니다.</p>\n<h3>왜 대각선 철도 연결은 전략성을 떨어뜨렸을까요?</h3><p>처음에는 철도가 잘 연결되기만 하면 된다고 생각해서 대각선 연결도 허용했습니다. 그런데 실제로 플레이해 보니 하나의 노드에 여러 철도를 연결할 수 있었고, 배치 위치를 깊이 고민하지 않아도 되는 상황이 생겼습니다.</p><p>그래서 철도가 최대한 직선·ㄱ자·ㄷ자 형태로 건설되도록 바꾸었습니다. OPENFRONT 역시 대각선 연결을 허용하지 않는다는 점을 다시 살펴보니, 이런 제약이 노드의 가치를 만들고 배치에 전략적인 고민을 남기기 위한 선택일 수 있겠다는 생각이 들었습니다.</p>\n<h3>철도가 조금 어긋나도 골드를 얻을 수 있어야 할까요?</h3><p>프로토타입을 플레이하면서 철도가 항상 한 줄로 깔끔하게 건설되지는 않는다는 것도 확인했습니다. 처음에는 어긋난 철도를 하나로 통합하는 방법을 생각했지만, 오히려 유저가 기존에 설계한 경로를 방해할 수 있었습니다.</p><p>대신 화물이 건물의 판정 범위를 지나갈 때 골드를 얻도록 규칙을 변경하고, 연결된 철도의 화물이 주로 반영되도록 충돌 범위를 조정했습니다. 모든 철도를 한 줄로 정렬하도록 강제하지 않으면서도, 연결의 가치가 사라지지 않도록 제약을 조금 풀어주는 방법이었습니다.</p>',
       improve:
-        '<p>철도와 미사일 방어에서 경험한 협동의 재미를 디펜스 게임에서도 자연스럽게 만들고 싶었습니다. 그래서 프로토타입에서는 인프라를 연결하는 것뿐 아니라 함께 지켜야 할 목표와 타워 운영에 연결되는 보상도 고민해 보았습니다.</p>\n<h3>두 유저가 함께 지키는 다리</h3><p>두 유저를 강으로 분리하고, 강을 직접 가로지르는 철도는 건설하지 못하도록 설계했습니다. 대신 다리 위에는 철도를 건설할 수 있게 하고 다리에 체력을 부여했습니다. 몬스터가 다리를 파괴하면 철도 연결도 끊기기 때문에, 서로 인프라를 연결하고 싶다면 함께 다리를 지켜야 하는 구조입니다. 다른 유저의 화물이 지나갈 때 더 많은 골드를 지급하는 방법도 추가로 고려했습니다.</p>\n<h3>타워와 인프라를 하나의 순환 구조로 연결하기</h3><p>인프라와 타워를 각각 관리하는 데 그치지 않고, 두 시스템을 자연스럽게 반복해서 이용하려면 어떻게 해야 할까요? 이를 위해 도시에서 얻는 인구를 타워 건설의 제약으로 사용하고, 화물이 타워를 일정 횟수 지나갈 때 강력한 스킬이 발동하도록 설계했습니다. 타워별 발동 횟수와 효과를 다르게 설정하면 이후 성장 방향도 다양하게 확장할 수 있겠다고 생각했습니다.</p><figure class="vertical-loop"><figcaption>타워·인프라 핵심 루프</figcaption><div class="loop-stack"><div class="loop-step"><span class="loop-num">01</span>도시 건설</div><span aria-hidden="true" class="loop-arrow">↓</span><div class="loop-step"><span class="loop-num">02</span>인구 확보</div><span aria-hidden="true" class="loop-arrow">↓</span><div class="loop-step"><span class="loop-num">03</span>타워 설치</div><span aria-hidden="true" class="loop-arrow">↓</span><div class="loop-step"><span class="loop-num">04</span>철도 연결</div><span aria-hidden="true" class="loop-arrow">↓</span><div class="loop-step"><span class="loop-num">05</span>화물 누적</div><span aria-hidden="true" class="loop-arrow">↓</span><div class="loop-step"><span class="loop-num">06</span>스킬 발동</div><span aria-hidden="true" class="loop-arrow">↓</span><div class="loop-step"><span class="loop-num">07</span>방어 효율 상승</div></div><div class="loop-repeat">↻ 다음 목표로 이어져 다시 반복</div></figure>\n<h3>프로토타입 제작 및 검증</h3><p>운영이 추가된 협동 디펜스를 목표로 적 공유, 인프라 공유, 미사일 방어의 긴장감을 접목했습니다. 레퍼런스 분석과 핵심 재미 정의, 규칙 및 수치 설계, 플레이 검증은 직접 수행했고, AI는 리서치 보조와 문서·테이블 정리, 프로토타입 구현 및 수정에 활용했습니다.</p><p>직접 플레이하고 문제를 발견한 뒤 수정하고 다시 확인하는 과정을 거치면서, 철도 인프라가 단순한 골드 획득 수단을 넘어 타워 건설, 스킬 발동, 공동 방어까지 연결하는 핵심 시스템으로 확장될 수 있음을 확인했습니다.</p><a class="action" href="https://rail-cargo-prototype.dpsr2916.chatgpt.site/" rel="noopener noreferrer" target="_blank">기존 프로토타입 열기 ↗</a>',
+        '<p>철도와 미사일 방어에서 경험한 협동의 재미를 디펜스 게임에서도 자연스럽게 만들고 싶었습니다. 그래서 프로토타입에서는 인프라를 연결하는 것뿐 아니라 함께 지켜야 할 목표와 타워 운영에 연결되는 보상도 고민해 보았습니다.</p>\n<h3>두 유저가 함께 지키는 다리</h3><p>두 유저를 강으로 분리하고, 강을 직접 가로지르는 철도는 건설하지 못하도록 설계했습니다. 대신 다리 위에는 철도를 건설할 수 있게 하고 다리에 체력을 부여했습니다. 몬스터가 다리를 파괴하면 철도 연결도 끊기기 때문에, 서로 인프라를 연결하고 싶다면 함께 다리를 지켜야 하는 구조입니다. 다른 유저의 화물이 지나갈 때 더 많은 골드를 지급하는 방법도 추가로 고려했습니다.</p>\n<h3>타워와 인프라를 하나의 순환 구조로 연결하기</h3><p>인프라와 타워를 각각 관리하는 데 그치지 않고, 두 시스템을 자연스럽게 반복해서 이용하려면 어떻게 해야 할까요? 이를 위해 도시에서 얻는 인구를 타워 건설의 제약으로 사용하고, 화물이 타워를 일정 횟수 지나갈 때 강력한 스킬이 발동하도록 설계했습니다. 타워별 발동 횟수와 효과를 다르게 설정하면 이후 성장 방향도 다양하게 확장할 수 있겠다고 생각했습니다.</p><figure class="vertical-loop"><figcaption>타워·인프라 핵심 루프</figcaption><div class="loop-stack"><div class="loop-step"><span class="loop-num">01</span>도시 건설</div><span aria-hidden="true" class="loop-arrow">↓</span><div class="loop-step"><span class="loop-num">02</span>인구 확보</div><span aria-hidden="true" class="loop-arrow">↓</span><div class="loop-step"><span class="loop-num">03</span>타워 설치</div><span aria-hidden="true" class="loop-arrow">↓</span><div class="loop-step"><span class="loop-num">04</span>철도 연결</div><span aria-hidden="true" class="loop-arrow">↓</span><div class="loop-step"><span class="loop-num">05</span>화물 누적</div><span aria-hidden="true" class="loop-arrow">↓</span><div class="loop-step"><span class="loop-num">06</span>스킬 발동</div><span aria-hidden="true" class="loop-arrow">↓</span><div class="loop-step"><span class="loop-num">07</span>방어 효율 상승</div></div><div class="loop-repeat">↻ 다음 목표로 이어져 다시 반복</div></figure>\n<h3>프로토타입 제작 및 검증</h3><p>운영이 추가된 협동 디펜스를 목표로 적 공유, 인프라 공유, 미사일 방어의 긴장감을 접목했습니다. 레퍼런스 분석과 핵심 재미 정의, 규칙 및 수치 설계, 플레이 검증은 직접 수행했고, AI는 리서치 보조와 문서·테이블 정리, 프로토타입 구현 및 수정에 활용했습니다.</p><p>직접 플레이하고 문제를 발견한 뒤 수정하고 다시 확인하는 과정을 거치면서, 철도 인프라가 단순한 골드 획득 수단을 넘어 타워 건설, 스킬 발동, 공동 방어까지 연결하는 핵심 시스템으로 확장될 수 있음을 확인했습니다.</p><a class="action" data-portfolio-resource="game_play" data-resource-label="OPENFRONT · 철도 프로토타입" href="https://rail-cargo-prototype.dpsr2916.chatgpt.site/" rel="noopener noreferrer" target="_blank">기존 프로토타입 열기 ↗</a>',
       conclusion:
         '<p class="insight-text">이번 리뷰와 프로토타입 제작을 통해 협동을 위해 별도의 복잡한 조작을 요구하기보다, 각자에게 유리한 선택이 다른 유저에게도 도움이 되고 함께 지킬 이유를 만들어주는 구조를 설계하는 것이 자연스러운 협동 경험을 만드는 하나의 방법이라는 점을 배울 수 있었습니다.</p>',
       sources: [
@@ -139,6 +142,7 @@
     },
     {
       id: 'azur',
+      releaseDate: '2026-11-26',
       game: '아주르 프로밀리아',
       en: 'AZUR PROMILIA',
       platform: ['PC', '모바일'],
@@ -322,7 +326,7 @@
       ],
     },
   ];
-  const D = DATA;
+  const byRelease = [...DATA].sort((a, b) => b.releaseDate.localeCompare(a.releaseDate));
   const root = document.getElementById('app');
   const esc = (s) =>
     String(s).replace(
@@ -403,11 +407,12 @@
     return `<img class="card-art" src="${esc(art.urls[0])}" alt="${esc(d.game)} 대표 이미지" title="${esc(art.source)}" data-game="${esc(d.id)}" data-index="0" style="object-position:${art.position}" loading="eager" decoding="async" referrerpolicy="no-referrer" onload="this.parentElement.classList.add('has-art')">`;
   }
   function card(d) {
-    return `<a class="card" data-portfolio-resource="review" data-resource-label="${esc(d.game)}" href="${url(d.id)}"><div class="cover ${d.theme}">${cardArt(d)}<span class="mini">GAME DESIGN REVIEW / ${String(D.indexOf(d) + 1).padStart(2, '0')}</span><span class="symbol">${['╱', '✳', '▦', '✧'][D.indexOf(d)] || '◇'}</span><span class="word">${d.en}</span></div><div class="cardbody"><div class="card-meta"><span class="gamename">${d.game}</span>${d.live ? '<span class="live-chip">● 업데이트 추적 중</span>' : ''}</div><h2>${d.title}</h2><p>${d.cardSummary}</p>${tags(d)}<div class="read"><span>리뷰 읽기</span><span aria-hidden="true">→</span></div></div></a>`;
+    return `<a class="card" data-portfolio-resource="review" data-resource-label="${esc(d.game)}" href="${url(d.id)}"><div class="cover ${d.theme}">${cardArt(d)}<span class="mini">GAME DESIGN REVIEW / ${String(byRelease.indexOf(d) + 1).padStart(2, '0')}</span><span class="symbol">${['╱', '✳', '▦', '✧'][DATA.indexOf(d)] || '◇'}</span><span class="word">${d.en}</span></div><div class="cardbody"><div class="card-meta"><span class="gamename">${d.game}</span>${d.live ? '<span class="live-chip">● 업데이트 추적 중</span>' : ''}</div><h2>${d.title}</h2><p>${d.cardSummary}</p>${tags(d)}<div class="read"><span>리뷰 읽기</span><span aria-hidden="true">→</span></div></div></a>`;
   }
-  function renderList() {
+  function matchingReviews() {
     let q = state.q.toLowerCase().trim();
-    let list = D.filter(
+    const order = state.sort === 'registered' ? DATA : byRelease;
+    const list = order.filter(
       (d) =>
         [d.title, d.game, d.en, d.cardSummary, d.summary, d.genre, d.service, ...d.platform]
           .join(' ')
@@ -421,6 +426,10 @@
     );
     if (state.sort === 'name') list.sort((a, b) => a.game.localeCompare(b.game, 'ko'));
     if (state.sort === 'reverse') list.reverse();
+    return list;
+  }
+  function renderList() {
+    const list = matchingReviews();
     document.querySelector('#results').innerHTML = list.length
       ? list.map(card).join('')
       : '<div class="empty">조건에 맞는 리뷰가 없습니다.<br>검색어 또는 필터를 변경해 보세요.</div>';
@@ -433,7 +442,7 @@
     document.title = '게임 플레이 리뷰 위키';
     root.innerHTML =
       header() +
-      `<main class="shell"><div class="hero"><div><span class="eyebrow">PLAY · OBSERVE · DESIGN</span><h1>게임 플레이 리뷰</h1><p>직접 플레이하며 발견한 재미와 시스템의 설계 의도.<br>게임을 탐색하고, 기획자의 관점에서 다시 읽어보세요.</p></div><div class="count"><b>${String(D.length).padStart(2, '0')}</b>개의 리뷰</div></div><div class="explorer"><div><button class="mobilefilter" id="toggle" aria-expanded="false">필터 열기 ▾</button><aside class="filters" id="filters"><h2>필터 <button class="clear" id="clear">초기화</button></h2>${groups.map(([k, label, vals]) => `<fieldset class="group"><legend>${label}</legend>${vals.map((v) => `<label class="filter"><input type="checkbox" data-k="${k}" value="${v}" ${state[k].includes(v) ? 'checked' : ''}><span>${v}</span><span>${D.filter((d) => (k === 'platform' ? d[k].includes(v) : d[k] === v)).length}</span></label>`).join('')}</fieldset>`).join('')}</aside></div><div><div class="toolbar"><label class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="게임, 장르, 리뷰 내용 검색" aria-label="리뷰 검색" value="${esc(state.q)}"></label><select id="sort" class="sort" aria-label="정렬"><option value="default">등록 순</option><option value="reverse">역순</option><option value="name">게임 이름순</option></select></div><div class="resultline"><span id="resultcount" aria-live="polite"></span><span id="selected"></span></div><div class="cards" id="results"></div></div></div></main>` +
+      `<main class="shell"><div class="hero"><div><span class="eyebrow">PLAY · OBSERVE · DESIGN</span><h1>게임 플레이 리뷰</h1><p>직접 플레이하며 발견한 재미와 시스템의 설계 의도.<br>게임을 탐색하고, 기획자의 관점에서 다시 읽어보세요.</p></div><div class="count"><b>${String(DATA.length).padStart(2, '0')}</b>개의 리뷰</div></div><div class="explorer"><div><button class="mobilefilter" id="toggle" aria-expanded="false">필터 열기 ▾</button><aside class="filters" id="filters"><h2>필터 <button class="clear" id="clear">초기화</button></h2>${groups.map(([k, label, vals]) => `<fieldset class="group"><legend>${label}</legend>${vals.map((v) => `<label class="filter"><input type="checkbox" data-k="${k}" value="${v}" ${state[k].includes(v) ? 'checked' : ''}><span>${v}</span><span>${DATA.filter((d) => (k === 'platform' ? d[k].includes(v) : d[k] === v)).length}</span></label>`).join('')}</fieldset>`).join('')}</aside></div><div><div class="toolbar"><label class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="게임, 장르, 리뷰 내용 검색" aria-label="리뷰 검색" value="${esc(state.q)}"></label><select id="sort" class="sort" aria-label="정렬"><option value="default">최신 출시순</option><option value="reverse">오래된 출시순</option><option value="registered">등록 순</option><option value="name">게임 이름순</option></select></div><div class="resultline"><span id="resultcount" aria-live="polite"></span><span id="selected"></span></div><div class="cards" id="results"></div></div></div></main>` +
       footer();
     document.querySelector('#q').oninput = (e) => {
       state.q = e.target.value;
@@ -504,7 +513,9 @@
     const d = edition?.content ? { ...original, ...edition.content } : original;
     const tracking = view === 'updates' && !!original.live;
     document.title = d.game + ' | ' + (tracking ? '업데이트 추적' : '게임 플레이 리뷰');
-    let index = D.indexOf(original);
+    const matches = matchingReviews();
+    const sequence = matches.includes(original) ? matches : byRelease;
+    const index = sequence.indexOf(original);
     const sections = tracking
       ? [['live', '라이브 서비스 관찰 기록', 'live']]
       : d.sections.filter(([id]) => id !== 'live');
@@ -531,7 +542,7 @@
       .join('');
     root.innerHTML =
       header(true) +
-      `<main class="shell detail-shell"><div class="detailgrid"><article class="article"><div class="articlehead"><div class="article-kicker"><span class="eyebrow">GAME REVIEW / ${String(index + 1).padStart(2, '0')}</span><span class="article-game">${d.game}</span></div><h1>${d.title}</h1>${tags(d)}${d.live ? `<div class="live-header"><span class="live-chip">● 업데이트 추적 중</span><span>최초 리뷰 ${esc(d.live.baseline)} · 최근 기록 ${esc(d.live.updated)}</span></div>${editionNav(original, view)}` : ''}${tracking ? '<div class="tracker-summary"><small>LIVE SERVICE TRACKER</small><p>출시 초기의 관찰을 기준으로 패치와 실제 플레이의 변화를 기록합니다.</p></div>' : `<div class="summary"><small>한줄 요약</small><p>${d.summary}</p></div>`}</div><details class="mobile-toc"><summary>${tracking ? '관찰 기록 목차' : '이 글의 목차'}</summary><nav>${tocItems}</nav></details>${body}<nav class="next">${index > 0 ? `<a class="nav-prev" data-portfolio-resource="review" data-resource-label="${esc(D[index - 1].game)}" href="${url(D[index - 1].id)}"><small>← 이전 리뷰</small>${D[index - 1].game}</a>` : ''}${index < D.length - 1 ? `<a class="nav-next" data-portfolio-resource="review" data-resource-label="${esc(D[index + 1].game)}" href="${url(D[index + 1].id)}"><small>다음 리뷰 →</small>${D[index + 1].game}</a>` : ''}</nav></article><aside class="toc" aria-label="이 페이지 목차"><b>${tracking ? '관찰 기록 목차' : '이 글의 목차'}</b><nav>${tocItems}</nav><div class="tocfoot">플레이 관찰 기반 리뷰<br>성과 지표는 출처 및 시점 표기</div></aside></div></main>` +
+      `<main class="shell detail-shell"><div class="detailgrid"><article class="article"><div class="articlehead"><div class="article-kicker"><span class="eyebrow">GAME REVIEW / ${String(byRelease.indexOf(original) + 1).padStart(2, '0')}</span><span class="article-game">${d.game}</span></div><h1>${d.title}</h1>${tags(d)}${d.live ? `<div class="live-header"><span class="live-chip">● 업데이트 추적 중</span><span>최초 리뷰 ${esc(d.live.baseline)} · 최근 기록 ${esc(d.live.updated)}</span></div>${editionNav(original, view)}` : ''}${tracking ? '<div class="tracker-summary"><small>LIVE SERVICE TRACKER</small><p>출시 초기의 관찰을 기준으로 패치와 실제 플레이의 변화를 기록합니다.</p></div>' : `<div class="summary"><small>한줄 요약</small><p>${d.summary}</p></div>`}</div><details class="mobile-toc"><summary>${tracking ? '관찰 기록 목차' : '이 글의 목차'}</summary><nav>${tocItems}</nav></details>${body}<nav class="next">${index > 0 ? `<a class="nav-prev" data-portfolio-resource="review" data-resource-label="${esc(sequence[index - 1].game)}" href="${url(sequence[index - 1].id)}"><small>← 이전 리뷰</small>${sequence[index - 1].game}</a>` : ''}${index < sequence.length - 1 ? `<a class="nav-next" data-portfolio-resource="review" data-resource-label="${esc(sequence[index + 1].game)}" href="${url(sequence[index + 1].id)}"><small>다음 리뷰 →</small>${sequence[index + 1].game}</a>` : ''}</nav></article><aside class="toc" aria-label="이 페이지 목차"><b>${tracking ? '관찰 기록 목차' : '이 글의 목차'}</b><nav>${tocItems}</nav><div class="tocfoot">플레이 관찰 기반 리뷰<br>성과 지표는 출처 및 시점 표기</div></aside></div></main>` +
       footer();
     const livefilter = document.querySelector('#livefilter');
     if (livefilter)
@@ -563,7 +574,7 @@
   function route() {
     const parts = location.hash.slice(1).split('/').filter(Boolean);
     const id = parts.shift() || 'explore';
-    const d = D.find((x) => x.id === id);
+    const d = DATA.find((x) => x.id === id);
     let view = 'initial',
       section = parts[0] || '';
     if (d?.live) {
@@ -574,11 +585,14 @@
         view = 'updates';
       }
     }
-    const key = id + '/' + view;
+    const key = d ? id + '/' + view : 'explore';
     if (current !== key) {
       current = key;
       if (d) detail(d, view);
       else explore();
+      // Expose only known review routes, never search terms or arbitrary hash fragments.
+      root.dataset.reviewScreen = key;
+      root.dispatchEvent(new Event('review-screen-change'));
       window.scrollTo({ top: 0, behavior: 'instant' });
       updateToc();
     }

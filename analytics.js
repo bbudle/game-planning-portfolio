@@ -52,7 +52,8 @@
     if (!link) return;
 
     const card = link.closest('.project-card');
-    const resourceLabel = link.querySelector('.resource-row__label, .review-entry__game, span')?.textContent.trim();
+    const resourceLabel = (reviewProject && link.dataset.resourceLabel) ||
+      link.querySelector('.resource-row__label, .review-entry__game, span')?.textContent.trim();
     send('portfolio_resource_click', {
       resource_type: link.dataset.portfolioResource,
       ...(resourceLabel ? { resource_label: resourceLabel.slice(0, 100) } : {}),

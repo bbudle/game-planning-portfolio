@@ -115,7 +115,7 @@ window.PORTFOLIO_DATA = {
       description: '같은 공격에도 여러 대응을 선택할 이유가 생기는지 확인하는 전투 실험',
       image: 'assets/combat-prototype-cover.webp',
       pdfs: [{label: '전투 기획·구현·검증 사례', cardLabel: '전투 기획', href: 'docs/전투 프로토타입_액션 전투.pdf'}],
-      analysis: {label: '전투 분석', href: 'https://sky-pigeon-eff.notion.site/Way-of-the-Sword-93802da174768369b7ad81e1765d75d1?source=copy_link'},
+      analysis: {label: '전투 분석', reviewId: 'onimusha'},
       video: {label: '대표 영상', href: 'media/combat-prototype.mp4'}
     },
     {

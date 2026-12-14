@@ -120,7 +120,10 @@
     if (!link) return;
 
     const card = link.closest('.project-card');
-    const projectId = card?.id || detailProject?.id || reviewProject?.id || 'profile';
+    // Review links to project files retain the same project and content IDs as the card.
+    const relatedId = reviewRoot && link.closest('[data-related-project]')?.dataset.relatedProject;
+    const related = relatedId && projects.find(p => p.id === relatedId);
+    const projectId = card?.id || detailProject?.id || related?.id || reviewProject?.id || 'profile';
     const type = link.dataset.portfolioResource;
     const label = link.dataset.resourceLabel ||
       link.querySelector('.resource-row__label, .nav-link__text, .review-entry__game, span')?.textContent.trim() ||
@@ -132,6 +135,7 @@
       project_id: projectId,
       resource_type: type,
       resource_label: resourceLabel.slice(0, 100),
+      ...(related ? { source_review: reviewRoot.dataset.reviewScreen } : {}),
       content_id: [projectId, type, resourceLabel].join('/').slice(0, 100)
     });
   }

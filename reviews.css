@@ -1962,3 +1962,27 @@ header.top .bar {
     display: inline-flex;
   }
 }
+
+.review-project {
+  margin-top: 24px;
+  padding: clamp(16px, 3vw, 24px);
+  border: 1px solid #3c536e;
+  border-radius: 12px;
+  background: #17202d;
+  word-break: keep-all;
+}
+.review-project small { color: #a3cfff; font-weight: 650; }
+.review-project strong { display: block; margin-top: 3px; font-size: 20px; }
+.article .review-project p { margin: 8px 0 16px; font-size: 15px; line-height: 1.75; }
+.review-project div { display: flex; flex-wrap: wrap; gap: 8px; }
+.review-project a {
+  flex: 1 1 168px;
+  padding: 10px;
+  text-align: center;
+  color: #ddecff;
+  background: #223654;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.review-project a:hover, .review-project a:focus-visible { background: #304a70; }

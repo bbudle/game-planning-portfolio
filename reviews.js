@@ -508,6 +508,22 @@
       .join('');
     return `<nav class="edition-nav" aria-label="리뷰 버전 및 업데이트 기록"><div class="edition-list">${tabs}</div><a data-portfolio-resource="review_edition" data-resource-label="${esc(d.game)} · 업데이트 추적" class="edition-tab tracker-tab ${view === 'updates' ? 'selected' : ''}" href="${viewHref(d, 'updates')}" ${view === 'updates' ? 'aria-current="page"' : ''}><span class="edition-icon" aria-hidden="true">◷</span><span><b>업데이트 추적</b><small>패치 및 개선 기록</small></span></a></nav>`;
   }
+  function relatedPrototype(reviewId) {
+    const project = window.PORTFOLIO_DATA?.projects?.find(p => p.analysis?.reviewId === reviewId);
+    if (!project || project.id !== 'combat-prototype') return '';
+    const pdf = project.pdfs?.[0];
+    if (!pdf?.href?.startsWith('docs/') || !pdf.href.endsWith('.pdf') || !project.video?.href) return '';
+    return `<aside class="review-project" data-related-project="${esc(project.id)}" aria-label="관련 프로젝트">
+      <small>분석을 적용한 개인 프로젝트</small>
+      <strong>${esc(project.title)}</strong>
+      <p>귀무자에서 경험한 선택을 2D 전투에 옮겨 봤습니다. 같은 공격도 흘리면 다음 행동을 준비할 시간을 벌고, 쳐내면 적의 기력을 깎도록 설계했습니다.</p>
+      <div>
+        <a href="${esc(pdf.href)}" target="_blank" rel="noopener noreferrer" data-portfolio-resource="pdf" data-resource-label="${esc(pdf.cardLabel || pdf.label)}">전투 기획서 PDF ↗</a>
+        <a href="project.html?id=${encodeURIComponent(project.id)}" data-portfolio-resource="video" data-resource-label="영상 보기">프로토타입 영상 보기 →</a>
+      </div>
+    </aside>`;
+  }
+
   function detail(original, view = 'initial') {
     const edition = editions(original).find((e) => e.id === view);
     const d = edition?.content ? { ...original, ...edition.content } : original;
@@ -533,7 +549,7 @@
             : id === 'sources'
               ? `<div class="sources">${d.sources.map(([label, link]) => `<a href="${link}" target="_blank" rel="noopener noreferrer">${label} <span aria-hidden="true">↗</span></a>`).join('')}</div>`
               : id === 'conclusion'
-                ? d.conclusion
+                ? d.conclusion + relatedPrototype(original.id)
                 : (id === 'intro'
                     ? `<div class="metric"><b>${d.metric}</b><div>${d.metricLabel}<small>${d.sourceDate}</small></div></div>`
                     : '') + d[id];

@@ -20,7 +20,7 @@ window.PORTFOLIO_DATA = {
     name: '김재웅',
     role: '게임 기획자',
     slogan: '선택이 전략이 되도록.',
-    intro: '유저의 선택이 의미 있는 결과와 다음 판단으로 이어지도록 전투와 시스템을 설계합니다.',
+    intro: '유저가 어떤 재미를 느끼고, 어떤 행동을 통해 그 재미를 경험할지 설계합니다.',
     career: { company: '(주)페이즈포 · 게임 기획', period: '2025.08 – 2025.12' },
     gameRecordUrl: 'https://bbudle.github.io/game_collection.html',
     careerPdfUrl: 'docs/경력기술서.pdf' // 업로드한 경력기술서 원본 파일
@@ -31,7 +31,7 @@ window.PORTFOLIO_DATA = {
       stage: 2, // 라이브 서비스까지 경험
       title: '짹짹 휴게소 : 귀여운 타이쿤', genre: '모바일 캐주얼 타이쿤 · 라이브 서비스',
       description: '상품을 팔아 번 돈으로 휴게소를 키우는 경영 게임입니다.',
-      role: '유저의 반응을 살펴보고 게임 내 미션과 보상을 조정하는 업무를 경험했습니다.',
+      role: '팀과 함께 미션별 완료율 추이를 살펴 초반 이탈 구간을 파악했습니다. 해당 구간의 미션을 재설계하고 성장 기능의 이용 조건 및 노출 방식 개선안을 제안했으며, 골드 보상형 콘텐츠를 기획했습니다.',
       image: 'assets/jjaekjjaek-gameplay.png',
       pdfs: [{label: '라이브 서비스', cardLabel: '라이브 서비스 기획', buttonLabel: '미션·업그레이드·광고 보상 개선 사례', href: 'docs/라이브 서비스_짹짹 휴게소.pdf'}]
     },
@@ -40,7 +40,7 @@ window.PORTFOLIO_DATA = {
       stage: 1, // 소프트 런칭까지 경험
       title: '아르카나 프로젝트', genre: '룰렛 기반 전투 · 전략 RPG',
       description: '회전판에 칼을 던져 몬스터를 물리치는 게임입니다.',
-      role: '전투 규칙과 몬스터의 행동, 캐릭터 선택·배치 화면을 기획하는 업무를 경험했습니다.',
+      role: '룰렛 회전 패턴과 몬스터 전투 콘텐츠, 캐릭터 편성·관리 시스템을 기획했습니다. 프로토타입 검증을 통해 팀의 전투 규칙 구체화에 참여했습니다.',
       image: 'assets/arcana-gameplay.png',
       pdfs: [
         {label: '전투 기획', cardLabel: '전투 기획', buttonLabel: '룰렛·몬스터 전투 기획', href: 'docs/전투 기획_아르카나.pdf'},
@@ -49,7 +49,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: 'fantasy-chess',
-      workflow: {label: 'AI 기획·개발 프로세스', href: 'docs/AI 기획 개발 프로세스_개인 프로젝트.pdf'}, category: 'personal', order: 3,
+      workflow: {label: 'AI 기획·개발 프로세스', buttonLabel: '개인 프로젝트 · AI 기획·개발 과정', href: 'docs/AI 기획 개발 프로세스_개인 프로젝트.pdf'}, category: 'personal', order: 3,
       title: '판타지 체스', genre: '전략 오토배틀러 · Unreal Engine',
       description: '메카벨룸의 깊은 전술에 TFT의 운·직관적 성장을 결합한 전략 오토배틀러',
       image: null,
@@ -61,7 +61,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: 'smash-legacy',
-      workflow: {label: 'AI 기획·개발 프로세스', href: 'docs/AI 기획 개발 프로세스_개인 프로젝트.pdf'}, category: 'personal', order: 4,
+      workflow: {label: 'AI 기획·개발 프로세스', buttonLabel: '개인 프로젝트 · AI 기획·개발 과정', href: 'docs/AI 기획 개발 프로세스_개인 프로젝트.pdf'}, category: 'personal', order: 4,
       title: 'Smash & Legacy', genre: '3D 액션 로그라이트 · Unity',
       description: '전투와 성장의 반복을 통해 선택을 쌓아가는 게임',
       image: null,
@@ -91,7 +91,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: 'azur-promilia',
-      workflow: {label: 'AI 분석 프로세스', href: 'docs/AI 분석 프로세스_아주르 프로밀리아.pdf'}, category: 'lab', order: 0,
+      workflow: {label: 'AI 분석 프로세스', buttonLabel: '개인 분석 · AI 역기획 과정', href: 'docs/AI 분석 프로세스_아주르 프로밀리아.pdf'}, category: 'lab', order: 0,
       title: '아주르 프로밀리아 역기획서', genre: '이벤트 역기획 · 신규 캐릭터 출시',
       description: '신규 캐릭터 출시 이벤트의 기획 의도와 참여 구조 및 보상 설계 분석',
       image: 'assets/azur-promilia-cover.webp',

@@ -73,7 +73,7 @@
     const tableHref = safeUrl(project.table?.href);
     const localWorkbook = tableHref && /^docs\/[a-zA-Z0-9가-힣_.%() -]+\.xlsx$/i.test(tableHref);
     const table = localWorkbook ? `<a class="resource-row" data-portfolio-resource="data_table" href="${escapeHtml(tableHref)}" download aria-label="${escapeHtml(project.table.label)} · Excel 파일 다운로드">${icon('sheet')}<span class="resource-row__label">${escapeHtml(project.table.label)}</span><span class="resource-row__format" aria-hidden="true">XLSX</span><span class="resource-row__arrow" aria-hidden="true">↓</span></a>` : tableHref && /^https:\/\//i.test(tableHref) ? `<a class="resource-row" data-portfolio-resource="data_table" href="${escapeHtml(tableHref)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(project.table.label)} · Google 스프레드시트에서 열기 (새 탭)">${icon('sheet')}<span class="resource-row__label">${escapeHtml(project.table.label)}</span><span class="resource-row__format" aria-hidden="true">Sheet</span><span class="resource-row__arrow" aria-hidden="true">↗</span></a>` : '';
-    const workflow = project.workflow ? resourceRow('pdf', project.workflow.label, project.workflow.href, project.id) : '';
+    const workflow = project.workflow ? resourceRow('pdf', project.workflow.label, project.workflow.href, project.id, project.workflow.label, project.workflow.buttonLabel) : '';
     const resourceCount = pdfs.length + (isPersonal && project.video ? 1 : 0) + (play ? 1 : 0) + (table ? 1 : 0) + (workflow ? 1 : 0);
     const paired = resourceCount > 1;
     const coverImage = safeUrl(project.displayImage) || safeUrl(project.image);

@@ -31,7 +31,7 @@ window.PORTFOLIO_DATA = {
       stage: 2, // 라이브 서비스까지 경험
       title: '짹짹 휴게소 : 귀여운 타이쿤', genre: '모바일 캐주얼 타이쿤 · 라이브 서비스',
       description: '상품을 팔아 번 돈으로 휴게소를 키우는 경영 게임입니다.',
-      role: '팀과 함께 미션별 완료율 추이를 살펴 초반 이탈 구간을 파악했습니다. 해당 구간의 미션을 재설계하고 성장 기능의 이용 조건 및 노출 방식 개선안을 제안했으며, 골드 보상형 콘텐츠를 기획했습니다.',
+      role: '초반 이탈 구간의 미션을 재설계하고 성장 기능 개선안을 제안했으며, 골드 보상형 콘텐츠를 기획했습니다.',
       image: 'assets/jjaekjjaek-gameplay.png',
       pdfs: [{label: '라이브 서비스', cardLabel: '라이브 서비스 기획', buttonLabel: '미션·업그레이드·광고 보상 개선 사례', href: 'docs/라이브 서비스_짹짹 휴게소.pdf'}]
     },
@@ -40,7 +40,7 @@ window.PORTFOLIO_DATA = {
       stage: 1, // 소프트 런칭까지 경험
       title: '아르카나 프로젝트', genre: '룰렛 기반 전투 · 전략 RPG',
       description: '회전판에 칼을 던져 몬스터를 물리치는 게임입니다.',
-      role: '룰렛 회전 패턴과 몬스터 전투 콘텐츠, 캐릭터 편성·관리 시스템을 기획했습니다. 프로토타입 검증을 통해 팀의 전투 규칙 구체화에 참여했습니다.',
+      role: '룰렛 회전 패턴, 몬스터 전투 콘텐츠, 캐릭터 편성·관리 시스템을 기획하고 전투 규칙 검증에 참여했습니다.',
       image: 'assets/arcana-gameplay.png',
       pdfs: [
         {label: '전투 기획', cardLabel: '전투 기획', buttonLabel: '룰렛·몬스터 전투 기획', href: 'docs/전투 기획_아르카나.pdf'},

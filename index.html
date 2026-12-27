@@ -14,6 +14,10 @@
   <script defer src="data.js?v=53"></script>
   <script defer src="app.js?v=53"></script>
   <script defer src="analytics.js?v=53"></script>
+  <style>
+    .profile-email { display: block; width: fit-content; max-width: 100%; margin-top: 6px; color: #c5c9dc; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+    .profile-email:hover, .profile-email:focus-visible { text-decoration: underline; }
+  </style>
 </head>
 <body>
   <div class="layout" id="layout">
@@ -34,6 +38,7 @@
           <div class="identity">
             <h1 class="identity__name" id="profileName">김재웅</h1>
             <p class="identity__role" id="profileRole">게임 기획자</p>
+            <a class="profile-email" href="mailto:dpsr2916@gmail.com">dpsr2916@gmail.com</a>
             <p class="identity__slogan" id="profileSlogan">선택이 전략이 되도록.</p>
             <p class="identity__description" id="profileIntro">유저가 어떤 재미를 느끼고, 어떤 행동을 통해 그 재미를 경험할지 설계합니다.</p>
           </div>
@@ -73,6 +78,7 @@
         <div class="intro-mobile" aria-label="기획자 소개 요약">
           <p class="intro-mobile__eyebrow">PORTFOLIO / GAME DESIGN</p>
           <strong id="mobileName">김재웅</strong>
+          <a class="profile-email" href="mailto:dpsr2916@gmail.com">dpsr2916@gmail.com</a>
           <span id="mobileIntro">선택이 전략이 되도록.</span>
           <div class="intro-mobile__links"><a data-portfolio-resource="game_record" data-resource-label="게임 기록지 보기" href="https://bbudle.github.io/game_collection.html" target="_blank" rel="noopener noreferrer">게임 기록지 ↗</a><a id="mobileCareer" data-portfolio-resource="career_pdf" href="docs/경력기술서.pdf" target="_blank" rel="noopener noreferrer">경력기술서 PDF ↗</a></div>
         </div>

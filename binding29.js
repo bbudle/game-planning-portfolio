@@ -35,3 +35,38 @@ if(!root){
 for(const name of ['dragstart','contextmenu'])document.addEventListener(name,e=>{if(e.target.closest('img,video,.art4,.cover,.thumb21,.evidence-shot'))e.preventDefault()});
 document.addEventListener('play',e=>{if(e.target.tagName==='VIDEO'){e.target.setAttribute('controlslist','nodownload');e.target.disablePictureInPicture=true}},true);
 })();
+;(()=>{
+const sheet=document.createElement('style');
+sheet.textContent=`
+dialog .story15{display:block;padding:0;margin:19px 0 26px}
+dialog .story15 .caseRow{display:grid;grid-template-columns:94px minmax(0,1fr);gap:16px;padding:16px 0;align-items:baseline}
+dialog .story15 .caseRow+.caseRow{border-top:1px dashed #506d8b40}
+dialog .story15 .caseRow p{line-height:1.75;word-break:keep-all;overflow-wrap:anywhere}
+#home .selection button.class[data-go] p{font-size:clamp(16px,1.19cqw,18px);line-height:1.76;letter-spacing:-.022em;max-width:min(100%,470px);text-wrap:balance;word-break:keep-all}
+#home .selection button.class[data-go] p .thought{display:block;text-wrap:balance;margin-top:.82em}
+#home .selection button.class[data-go] p b{font-weight:750}
+@media(min-width:1100px){#home .selection button.class[data-go] p{min-height:7.9em}#home .selection button.class[data-go] p .experience{display:block}}
+@media(max-width:740px){dialog .story15 .caseRow{grid-template-columns:1fr;gap:5px;padding:12px 0}dialog .story15 .caseRow p{margin:0;font-size:15px}
+#home .selection button.class[data-go] p{font-size:15px;line-height:1.62;margin:4px 0 17px}
+#home .selection button.class[data-go] p .thought{margin-top:.58em}}
+`;
+document.head.append(sheet);
+const lead=document.querySelector('#home [data-go="plan"] p');
+if(lead){
+ lead.innerHTML=lead.innerHTML.replace('콘텐츠 개선','<b>콘텐츠 개선</b>').replace('<b>전투','<span class="experience"><b>전투').replace('이를 바탕으로','</span><span class="thought">이를 바탕으로')+'</span>';
+ const box=document.querySelector('dialog div');
+ new MutationObserver(()=>{
+ const story=box.querySelector('.story15');
+ if(!story||story.querySelector('.caseRow'))return;
+ box.querySelector('.source18').after(story);
+ for(const h of [...story.querySelectorAll('h3')]){const row=document.createElement('section');row.className='caseRow';row.append(h,h.nextElementSibling);story.append(row)}
+ }).observe(box,{childList:true});
+}
+const covers=()=>{
+ for(const pic of document.querySelectorAll('.sheet24:last-child img,img[data-game="silver"]')){
+ if(pic.getAttribute('src')==='assets/silver30.jpg')continue;
+ pic.onerror=null;pic.hidden=false;pic.src='assets/silver30.jpg';
+ }
+};
+covers();const app=document.getElementById('app');if(app)new MutationObserver(covers).observe(app,{childList:true,subtree:true});
+})();

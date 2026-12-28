@@ -38,6 +38,7 @@ document.addEventListener('play',e=>{if(e.target.tagName==='VIDEO'){e.target.set
 const sheet=document.createElement('style');
 sheet.textContent=`
 #curtain8.plan8 .traveler{height:min(26vw,24dvh,162px)}
+#curtain8.plan8 .traveler img{width:82%;height:82%;left:9%;top:9%;bottom:auto}
 #out11>.deck11{margin-top:24px}
 
 dialog .story15{display:block;padding:0;margin:19px 0 26px}
